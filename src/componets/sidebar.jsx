@@ -1,83 +1,79 @@
 import React, { useEffect, useState } from "react";
 
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "project", label: "Project" },
+  { id: "skills", label: "Skills" },
+];
+
 const Sidebar = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
+    const checkSection = () => {
+      // Titik batas di tengah-atas layar (35% dari atas)
+      const triggerY = window.innerHeight * 0.35;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY && rect.bottom > triggerY) {
+            setActiveSection((prev) => (prev !== item.id ? item.id : prev));
+            break;
           }
-        });
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
+        }
       }
-    );
+    };
 
-    sections.forEach((section) => observer.observe(section));
+    const timer = setInterval(checkSection, 100);
+    window.addEventListener("scroll", checkSection, true);
+    checkSection();
 
-    return () => observer.disconnect();
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("scroll", checkSection, true);
+    };
   }, []);
 
-  const isAbout = activeSection === "about";
+  // Section dengan background putih/terang (About & Skills)
+  const isLightBg = activeSection === "about" || activeSection === "skills";
 
   return (
     <nav className="fixed top-5 left-1/2 z-50 w-[85%] max-w-md -translate-x-1/2">
       <div
         className={`flex items-center justify-around rounded-full px-5 py-3 backdrop-blur-md transition-all duration-500 ${
-          isAbout
-            ? "bg-[#666666]/95 shadow-md"
-            : "bg-white/45"
+          isLightBg ? "bg-[#666666]/95 shadow-md" : "bg-white/45"
         }`}
       >
-        <a
-          href="#home"
-          className={`font-bold transition-all duration-300 ${
-            isAbout
-              ? "text-black hover:text-white"
-              : "text-white hover:text-black"
-          }`}
-        >
-          Home
-        </a>
+        {navItems.map((item) => {
+          const isActive = activeSection === item.id;
 
-        <a
-          href="#about"
-          className={`font-bold transition-all duration-300 ${
-            isAbout
-              ? "text-black hover:text-white"
-              : "text-white hover:text-black"
-          }`}
-        >
-          About
-        </a>
-
-        <a
-          href="#project"
-          className={`font-bold transition-all duration-300 ${
-            isAbout
-              ? "text-black hover:text-white"
-              : "text-white hover:text-black"
-          }`}
-        >
-          Project
-        </a>
-
-        <a
-          href="#sklis"
-          className={`font-bold transition-all duration-300 ${
-            isAbout
-              ? "text-black hover:text-white"
-              : "text-white hover:text-black"
-          }`}
-        >
-          Skills
-        </a>
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => setActiveSection(item.id)}
+              className={`relative font-bold transition-all duration-300 ${
+                isLightBg
+                  ? isActive
+                    ? "text-white"
+                    : "text-black hover:text-white"
+                  : isActive
+                    ? "text-black"
+                    : "text-white hover:text-black"
+              }`}
+            >
+              {item.label}
+              <span
+                className={`absolute -bottom-1 left-1/2 h-1 -translate-x-1/2 rounded-full transition-all duration-300 ${
+                  isActive ? "w-4" : "w-0"
+                } ${isLightBg ? "bg-white" : "bg-black"}`}
+              />
+            </a>
+          );
+        })}
       </div>
     </nav>
   );

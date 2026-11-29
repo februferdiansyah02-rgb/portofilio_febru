@@ -1,13 +1,9 @@
-
 import React, { useState } from "react";
-
 
 const projects = [
   {
     id: 1,
     title: "Hydration Tracker",
-    description:
-      "a web bassed hyrdro trekking application to help users monitor their daily water intake,manage hydration goals, and maintain a healthy lifestyle .the application provides an interactive dashboard to recordwater cosumtion ,track  daily progress,and monitor hydrotion activites though a simple ans user-freindly interface.",
     image: "/image/hyrdro_trekker.png",
     color: "#323131",
     link: "https://hyrdretiontreker.netlify.app/",
@@ -15,8 +11,6 @@ const projects = [
   {
     id: 2,
     title: "Sahabat Sehat",
-    description:
-      "Aplikasi kesehatan dengan desain UI/UX yang berfokus pada kenyamanan dan pengalaman pengguna.",
     image: "/images/sahabat-sehat.png",
     color: "#363535",
     link: "#",
@@ -24,8 +18,6 @@ const projects = [
   {
     id: 3,
     title: "Kebun Target",
-    description:
-      "Website interaktif untuk mengelola target harian dengan sistem perkembangan bunga.",
     image: "/images/kebun-target.png",
     color: "#414141",
     link: "#",
@@ -33,8 +25,6 @@ const projects = [
   {
     id: 4,
     title: "KOPI.ONE",
-    description:
-      "Sistem manajemen cafe untuk mengelola menu, pesanan, pembayaran, dan operasional cafe.",
     image: "/images/kopi-one.png",
     color: "#212020",
     link: "#",
@@ -42,8 +32,6 @@ const projects = [
   {
     id: 5,
     title: "Spotify Dashboard",
-    description:
-      "Dashboard interaktif untuk menampilkan dan menganalisis data musik melalui visualisasi data.",
     image: "/images/spotify.png",
     color: "#292929",
     link: "#",
@@ -78,41 +66,51 @@ const Project = () => {
         </h1>
       </div>
 
-
       {/* ================= NAVBAR ================= */}
 
-     
       {/* ================= PROJECT CARDS ================= */}
 
-      <div className="relative mt-30 flex h-[450px] w-full max-w-[950px] items-center justify-center">
-
+      <div className="relative mt-30 flex h-[360px] w-full max-w-[950px] items-center justify-center">
         {projects.map((project, index) => {
           const offset = getOffset(index);
           const isActive = offset === 0;
+
+          const handleCardClick = () => {
+            if (isActive) {
+              if (project.link && project.link !== "#") {
+                window.open(project.link, "_blank", "noopener,noreferrer");
+              }
+            } else {
+              setActiveIndex(index);
+            }
+          };
 
           return (
             <div
               key={project.id}
               role="button"
               tabIndex={0}
-              aria-label={`Pilih ${project.title}`}
-              onClick={() => setActiveIndex(index)}
+              aria-label={
+                isActive ? `Buka ${project.title}` : `Pilih ${project.title}`
+              }
+              onClick={handleCardClick}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setActiveIndex(index);
+                  handleCardClick();
                 }
               }}
               className={`
                 absolute
-                h-[500px]
-                w-[350px]
+                h-[400px]
+                w-[500px]
+                cursor-pointer
                 overflow-hidden
                 rounded-[18px]
                 transition-all
                 duration-700
                 ease-[cubic-bezier(0.22,1,0.36,1)]
-                ${isActive ? "cursor-default shadow-2xl" : "cursor-pointer hover:brightness-110"}
+                ${isActive ? "shadow-2xl hover:brightness-105" : "hover:brightness-110"}
               `}
               style={{
                 transform: `
@@ -123,65 +121,35 @@ const Project = () => {
                 backgroundColor: project.color,
               }}
             >
-
               {/* ================= CARD CONTENT ================= */}
 
-              <div
-                    className={`
-                        flex h-full w-full flex-col items-center p-4
-                        justify-start gap-5
-                        visible opacity-100
-                        transition-all duration-500
-                    `}
-                    >
-
+              <div className="flex h-full w-full flex-col items-center justify-between p-1.5 transition-all duration-500">
                 {/* PROJECT IMAGE */}
 
-                <div className="h-[230px] w-full overflow-hidden rounded-[15px] bg-white/20">
-
+                <div className="h-[245px] w-full overflow-hidden rounded-[13px] bg-white/20">
                   <img
                     src={project.image}
                     alt={project.title}
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
-
                 </div>
 
-                {/* PROJECT INFORMATION */}
+                {/* PROJECT TITLE */}
 
-                <div className="w-full px-3 text-white">
-
-                  <h2 className="mb-3 font-anton text-xl leading-snug">
+                <div className="flex flex-1 items-center justify-center px-3 text-center text-white">
+                  <h2 className="font-anton text-2xl tracking-wide">
                     {project.title}
                   </h2>
-
-                  <p className="font-poppins text-[11px] font-medium leading-relaxed">
-                    {project.description}
-                  </p>
-
                 </div>
-
-                {/* VIEW PROJECT BUTTON */}
-
-                <a
-                    href={project.link}
-                    onClick={(e) => e.stopPropagation()}
-                    className="mx-auto mt-auto flex w-fit items-center justify-center rounded-2xl border-2 border-[#00aaff] bg-[#222] px-6 py-2 font-anton text-white transition-all duration-300 hover:bg-white hover:text-black"
-                    >
-                    View Project
-                    </a>
-                </div>
-
+              </div>
             </div>
           );
         })}
-
       </div>
 
       {/* ================= CARD INDICATOR ================= */}
 
-      <div className="relative z-20 mt-2 flex items-center gap-3">
-
+      <div className="relative z-20 mt-4 flex items-center gap-3">
         {projects.map((project, index) => (
           <button
             key={project.id}
@@ -197,9 +165,7 @@ const Project = () => {
             `}
           />
         ))}
-
       </div>
-
     </section>
   );
 };

@@ -3,6 +3,7 @@ import Sidebar from "../componets/sidebar";
 import fotoSaya from "../assets/foto_saya.png";
 import About from "./About";
 import Project from "./Project";
+import Skills from "./Skills";
 
 const roles = [
   "Full Stack Developer",
@@ -25,8 +26,7 @@ const Home = () => {
   }, []);
 
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden">
-
+    <main className="relative min-h-screen w-full">
       <Sidebar />
 
       {/* ================= HOME SECTION ================= */}
@@ -34,20 +34,17 @@ const Home = () => {
         id="home"
         className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#777] via-[#444] to-black"
       >
-
         {/* Background Typography */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <h1 className="select-none font-bbh text-[45vw] leading-none text-white/10 opacity-90 md:text-[25vw]">
-          FEB <br /> DEV
-        </h1>
-      </div>
+          <h1 className="select-none font-bbh text-[45vw] leading-none text-white/10 opacity-90 md:text-[25vw]">
+            FEB <br /> DEV
+          </h1>
+        </div>
 
         {/* Main Content */}
-        <section className="relative mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 md:px-12">
-
+        <div className="relative mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 md:px-12">
           {/* Left Content */}
           <div className="relative z-20 w-full pb-24 md:w-3/5 md:pb-0">
-
             {/* Name */}
             <h1 className="font-anton text-5xl font-black uppercase leading-[0.85] tracking-tight text-white md:text-7xl lg:text-9xl">
               HI I'M FEBRU
@@ -74,7 +71,6 @@ const Home = () => {
 
             {/* Social Media */}
             <div className="relative mt-10 flex items-center gap-10">
-
               {/* WhatsApp */}
               <a
                 href="https://wa.me/6282287196964"
@@ -157,7 +153,6 @@ const Home = () => {
                   />
                 </svg>
               </a>
-
             </div>
           </div>
 
@@ -169,27 +164,32 @@ const Home = () => {
               className="h-full w-full object-contain object-bottom grayscale"
             />
           </div>
-
-        </section>
+        </div>
       </section>
 
       {/* ================= ABOUT SECTION ================= */}
-      <About />
+      <section
+        id="about"
+        className="relative min-h-screen w-full overflow-hidden bg-white text-black"
+      >
+        <About />
+      </section>
 
       {/* ================= PROJECT SECTION ================= */}
       <section
         id="project"
-        className="min-h-screen w-full bg-black text-white"
-      ><Project />
-        {/* PROJECT WILL BE CREATED HERE */}
-      </section>
-      <section
-        id="sklis"
-        className="min-h-screen w-full bg-white text-black"
+        className="relative min-h-screen w-full overflow-hidden bg-[#1a1a1a] text-white"
       >
-        {/* SKLIS WILL BE CREATED HERE */}
+        <Project />
       </section>
 
+      {/* ================= SKILLS SECTION ================= */}
+      <section
+        id="skills"
+        className="relative min-h-screen w-full overflow-hidden bg-white text-[#1a1a1a]"
+      >
+        <Skills />
+      </section>
     </main>
   );
 };
