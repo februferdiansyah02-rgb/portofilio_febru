@@ -1,172 +1,199 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
+import { projectsData } from '../componets/ProjectData';
+import { ProjectProcessModal } from '../componets/ProjectProsesModal';
 
-const projects = [
-  {
-    id: 1,
-    title: "Hydration Tracker",
-    image: "/image/hyrdro_trekker.png",
-    color: "#323131",
-    link: "https://hyrdretiontreker.netlify.app/",
-  },
-  {
-    id: 2,
-    title: "Sahabat Sehat",
-    image: "/images/sahabat-sehat.png",
-    color: "#363535",
-    link: "#",
-  },
-  {
-    id: 3,
-    title: "Kebun Target",
-    image: "/images/kebun-target.png",
-    color: "#414141",
-    link: "#",
-  },
-  {
-    id: 4,
-    title: "KOPI.ONE",
-    image: "/images/kopi-one.png",
-    color: "#212020",
-    link: "#",
-  },
-  {
-    id: 5,
-    title: "Spotify Dashboard",
-    image: "/images/spotify.png",
-    color: "#292929",
-    link: "#",
-  },
-];
+export const Project = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [dragStartX, setDragStartX] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
 
-const Project = () => {
-  const [activeIndex, setActiveIndex] = useState(2);
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % projectsData.length);
+  };
 
-  const getOffset = (index) => {
-    const total = projects.length;
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + projectsData.length) % projectsData.length);
+  };
 
-    let offset = (index - activeIndex + total) % total;
+  const handlePointerDown = (e) => {
+    setDragStartX(e.clientX);
+  };
 
-    if (offset > Math.floor(total / 2)) {
-      offset -= total;
+  const handlePointerUp = (e) => {
+    if (dragStartX === null) return;
+    const diff = e.clientX - dragStartX;
+    if (diff < -40) {
+      handleNext();
+    } else if (diff > 40) {
+      handlePrev();
     }
-
-    return offset;
+    setDragStartX(null);
   };
 
   return (
-    <section
-      id="project"
-      className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-gradient-to-b from-[#777777] via-[#555555] to-black pt-12"
-    >
-      {/* ================= BACKGROUND TEXT ================= */}
-
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <h1 className="select-none font-bbh text-[45vw] leading-none text-white/10 opacity-90 md:text-[25vw]">
-          FEB <br /> DEV
-        </h1>
+    <div className="relative min-h-screen w-full bg-[#0d0d0d] text-white flex flex-col items-center justify-center py-16 px-4 overflow-hidden select-none">
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center leading-[0.82] font-bbh tracking-tighter text-white/[0.04] z-0">
+        <span className="text-[28vw]">FEB</span>
+        <span className="text-[28vw]">DEV</span>
       </div>
 
-      {/* ================= NAVBAR ================= */}
+      <div
+        className="relative z-10 w-full max-w-4xl h-[470px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+        style={{ perspective: '1400px' }}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+      >
+        {projectsData.map((project, index) => {
+          const total = projectsData.length;
+          let offset = index - activeIndex;
+          if (offset > Math.floor(total / 2)) offset -= total;
+          if (offset < -Math.floor(total / 2)) offset += total;
 
-      {/* ================= PROJECT CARDS ================= */}
-
-      <div className="relative mt-30 flex h-[360px] w-full max-w-[950px] items-center justify-center">
-        {projects.map((project, index) => {
-          const offset = getOffset(index);
           const isActive = offset === 0;
+          const absOffset = Math.abs(offset);
 
-          const handleCardClick = () => {
-            if (isActive) {
-              if (project.link && project.link !== "#") {
-                window.open(project.link, "_blank", "noopener,noreferrer");
-              }
-            } else {
-              setActiveIndex(index);
-            }
-          };
+          const translateX = offset * 240;
+          const translateZ = isActive ? 110 : -absOffset * 140;
+          const rotateY = offset * -24;
+          const scale = isActive ? 1 : Math.max(0.75, 1 - absOffset * 0.12);
+          const opacity = absOffset > 2 ? 0 : isActive ? 1 : 0.65;
+          const zIndex = 30 - absOffset * 10;
+
+          const dynamicShadow = isActive
+            ? '0 35px 70px -15px rgba(0, 0, 0, 0.95), 0 0 35px -5px rgba(255, 255, 255, 0.08)'
+            : `${offset * -18}px 25px 45px -12px rgba(0, 0, 0, 0.9)`;
 
           return (
             <div
               key={project.id}
-              role="button"
-              tabIndex={0}
-              aria-label={
-                isActive ? `Buka ${project.title}` : `Pilih ${project.title}`
-              }
-              onClick={handleCardClick}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleCardClick();
-                }
-              }}
-              className={`
-                absolute
-                h-[400px]
-                w-[500px]
-                cursor-pointer
-                overflow-hidden
-                rounded-[18px]
-                transition-all
-                duration-700
-                ease-[cubic-bezier(0.22,1,0.36,1)]
-                ${isActive ? "shadow-2xl hover:brightness-105" : "hover:brightness-110"}
-              `}
+              onClick={() => setActiveIndex(index)}
               style={{
-                transform: `
-                  translateX(${offset * 145}px)
-                  scale(${1 - Math.abs(offset) * 0.015})
-                `,
-                zIndex: 10 - Math.abs(offset) * 2,
-                backgroundColor: project.color,
+                transform: `translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                opacity,
+                zIndex,
+                boxShadow: dynamicShadow,
+                transformStyle: 'preserve-3d',
               }}
+              className={`absolute w-[500px] sm:w-[400px] h-[400px] rounded-2xl p-4 flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer backdrop-blur-xl border ${
+                isActive
+                  ? 'bg-[#171717]/95 border-white/25'
+                  : 'bg-[#121212]/80 border-white/10 hover:border-white/20'
+              }`}
             >
-              {/* ================= CARD CONTENT ================= */}
+              <div
+                className={`absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-500 ${
+                  isActive ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%)',
+                }}
+              />
 
-              <div className="flex h-full w-full flex-col items-center justify-between p-1.5 transition-all duration-500">
-                {/* PROJECT IMAGE */}
-
-                <div className="h-[245px] w-full overflow-hidden rounded-[13px] bg-white/20">
+              <div style={{ transform: 'translateZ(25px)' }}>
+                <div className="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 border border-white/10 bg-neutral-900">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    draggable="false"
+                    className={`w-full h-full object-cover transition-transform duration-500 ${
+                      isActive ? 'scale-105' : 'scale-100 grayscale-[40%]'
+                    }`}
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent opacity-70" />
+                  <span className="absolute top-2.5 left-2.5 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/70 text-neutral-200 backdrop-blur-md border border-white/15">
+                    {project.category}
+                  </span>
                 </div>
 
-                {/* PROJECT TITLE */}
-
-                <div className="flex flex-1 items-center justify-center px-3 text-center text-white">
-                  <h2 className="font-anton text-2xl tracking-wide">
+                <div className="flex items-center justify-between mb-1.5 px-1">
+                  <h3 className="text-lg font-bold text-white">
                     {project.title}
-                  </h2>
+                  </h3>
+                  <span className="text-xs font-mono text-neutral-500">
+                    0{project.id}
+                  </span>
                 </div>
+
+                <p className="text-xs text-neutral-400 leading-relaxed px-1 line-clamp-3">
+                  {project.description}
+                </p>
+              </div>
+
+              <div style={{ transform: 'translateZ(20px)' }} className="px-1">
+                <div className="flex flex-wrap gap-1.5 mb-3.5">
+                  {project.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-neutral-300 border border-white/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (!isActive) {
+                      setActiveIndex(index);
+                    } else {
+                      setSelectedProject(project);
+                    }
+                  }}
+                  className={`w-full py-2.5 rounded-xl text-xs font-semibold tracking-wide flex items-center justify-center gap-2 transition-all ${
+                    isActive
+                      ? 'bg-white text-black hover:bg-neutral-200 shadow-lg shadow-black/50'
+                      : 'bg-white/5 text-neutral-400 hover:bg-white/10'
+                  }`}
+                >
+                  {isActive ? 'View project ↗' : 'Click to Focus'}
+                </button>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* ================= CARD INDICATOR ================= */}
-
-      <div className="relative z-20 mt-4 flex items-center gap-3">
-        {projects.map((project, index) => (
-          <button
-            key={project.id}
-            onClick={() => setActiveIndex(index)}
-            aria-label={`Pilih project ${project.title}`}
-            className={`
-              h-2 rounded-full transition-all duration-500
-              ${
-                activeIndex === index
-                  ? "w-8 bg-white"
-                  : "w-2 bg-white/40 hover:bg-white"
-              }
-            `}
-          />
-        ))}
+      <div className="relative z-10 flex items-center gap-4 mt-6">
+        <button
+          onClick={handlePrev}
+          className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-300 transition"
+        >
+          ← Prev
+        </button>
+        <div className="flex gap-2">
+          {projectsData.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveIndex(idx)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeIndex === idx ? 'w-6 bg-white' : 'w-2 bg-neutral-600'
+              }`}
+              aria-label={`Slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+        <button
+          onClick={handleNext}
+          className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-300 transition"
+        >
+          Next →
+        </button>
       </div>
-    </section>
+
+      <ProjectProcessModal
+        project={selectedProject}
+        allProjects={projectsData}
+        onClose={() => setSelectedProject(null)}
+        onSelectProject={(proj) => {
+          setSelectedProject(proj);
+          const idx = projectsData.findIndex((p) => p.id === proj.id);
+          if (idx !== -1) setActiveIndex(idx);
+        }}
+      />
+    </div>
   );
 };
 

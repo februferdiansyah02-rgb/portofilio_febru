@@ -180,10 +180,20 @@ const TechnicalOrbit = () => {
   const [angleOffset, setAngleOffset] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(
+    typeof window === "undefined" ? 0 : window.innerWidth
+  );
 
   const dragStartX = useRef(0);
   const dragStartAngle = useRef(0);
   const animationRef = useRef(null);
+
+  useEffect(() => {
+    const updateCompact = () => setViewportWidth(window.innerWidth);
+    updateCompact();
+    window.addEventListener("resize", updateCompact);
+    return () => window.removeEventListener("resize", updateCompact);
+  }, []);
 
   const currentCategory =
     techCategories.find((cat) => cat.id === activeTab) || techCategories[0];
@@ -226,26 +236,31 @@ const TechnicalOrbit = () => {
   };
 
   // Parameter Elips 3D
-  const outerRx = 410;
-  const outerRy = 135;
-  const innerRx = 265;
-  const innerRy = 88;
+  const isCompact = viewportWidth > 0 && viewportWidth < 768;
+  const outerRx = isCompact
+    ? Math.max(105, Math.min(320, (viewportWidth - 72) / 2))
+    : 410;
+  const outerRy = isCompact ? Math.min(90, outerRx * 0.42) : 135;
+  const innerRx = isCompact ? outerRx * 0.62 : 265;
+  const innerRy = isCompact ? outerRy * 0.66 : 88;
+  const middleRx = isCompact ? outerRx * 0.8 : 335;
+  const middleRy = isCompact ? outerRy * 0.8 : 110;
 
   return (
     <section
       id="skills"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-white px-6 py-12 text-[#1a1a1a] select-none md:px-16"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-white px-4 py-12 pt-20 text-[#1a1a1a] select-none sm:px-6 md:px-16 md:py-12"
     >
       {/* ================= TOP FILTER TABS ================= */}
       <div>
-        <div className="flex flex-wrap items-center gap-3 border-b border-black/15 pb-8">
+        <div className="flex flex-wrap items-center gap-2 border-b border-black/15 pb-6 sm:gap-3 sm:pb-8">
           {techCategories.map((cat) => {
             const isSelected = activeTab === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setActiveTab(cat.id)}
-                className={`relative flex items-start gap-1 rounded-full border px-5 py-2.5 font-mono text-xs transition-all duration-300 md:text-sm ${
+                className={`relative flex items-start gap-1 rounded-full border px-3 py-2 font-mono text-[10px] transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-xs md:text-sm ${
                   isSelected
                     ? "border-[#1a1a1a] bg-[#1a1a1a] text-white shadow-md"
                     : "border-black/20 bg-transparent text-[#1a1a1a] hover:border-black/60"
@@ -263,7 +278,7 @@ const TechnicalOrbit = () => {
           <p className="font-mono text-[10px] tracking-[0.2em] text-black/50 uppercase">
             ORBITAL SYSTEM
           </p>
-          <h2 className="mt-1 font-sans text-3xl font-bold tracking-tight text-[#1a1a1a] md:text-4xl">
+          <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-[#1a1a1a] sm:text-3xl md:text-4xl">
             {currentCategory.label}
           </h2>
           <p className="mt-1 font-mono text-xs text-black/50">
@@ -285,14 +300,18 @@ const TechnicalOrbit = () => {
         onTouchStart={handlePointerDown}
         onTouchMove={handlePointerMove}
         onTouchEnd={handlePointerUp}
-        className={`relative mx-auto my-auto flex h-[430px] w-full max-w-[1000px] items-center justify-center ${
+        className={`relative mx-auto my-auto flex h-[300px] w-full max-w-[1000px] items-center justify-center sm:h-[340px] md:h-[430px] ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
         {/* GARIS LINTASAN ORBIT */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="-500 -220 1000 440"
+          viewBox={
+            isCompact
+              ? `${-(outerRx + 40)} ${-(outerRy + 40)} ${(outerRx + 40) * 2} ${(outerRy + 40) * 2}`
+              : "-500 -220 1000 440"
+          }
         >
           <ellipse
             cx="0"
@@ -307,8 +326,8 @@ const TechnicalOrbit = () => {
           <ellipse
             cx="0"
             cy="0"
-            rx={335}
-            ry={110}
+            rx={middleRx}
+            ry={middleRy}
             fill="none"
             stroke="rgba(0,0,0,0.12)"
             strokeWidth="1"
@@ -329,12 +348,12 @@ const TechnicalOrbit = () => {
         {/* BOLA INTI TENGAH (THE CORE) */}
         <div
           style={{ zIndex: 20 }}
-          className="relative flex h-44 w-44 flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#3d3d3d] via-[#1c1c1c] to-black text-center text-white shadow-[0_25px_50px_rgba(0,0,0,0.45)] md:h-52 md:w-52"
+          className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#3d3d3d] via-[#1c1c1c] to-black text-center text-white shadow-[0_25px_50px_rgba(0,0,0,0.45)] sm:h-40 sm:w-40 md:h-52 md:w-52"
         >
           <span className="font-mono text-[9px] tracking-[0.2em] text-white/50 uppercase">
             THE CORE
           </span>
-          <h3 className="mt-1 font-sans text-2xl leading-none font-black tracking-tight md:text-3xl">
+          <h3 className="mt-1 font-sans text-xl leading-none font-black tracking-tight sm:text-2xl md:text-3xl">
             FULL <br /> STACK
           </h3>
           <span className="mt-2 font-mono text-[9px] tracking-[0.15em] text-white/40 uppercase">
@@ -361,7 +380,7 @@ const TechnicalOrbit = () => {
                 zIndex,
                 opacity: 0.45 + depth * 0.45,
               }}
-              className="pointer-events-none absolute flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-white to-[#dcdcdc] p-2 shadow-md"
+              className="pointer-events-none absolute flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-white to-[#dcdcdc] p-1.5 shadow-md sm:h-9 sm:w-9 md:h-10 md:w-10 md:p-2"
             >
               <img
                 src={logoUrl}
@@ -392,10 +411,10 @@ const TechnicalOrbit = () => {
                 transform: `translate(${x}px, ${y}px) scale(${scale})`,
                 zIndex,
               }}
-              className="group absolute flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-[#3a3a3a] via-[#181818] to-black shadow-[0_12px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:ring-2 hover:ring-black/40 md:h-14 md:w-14"
+              className="group absolute flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-[#3a3a3a] via-[#181818] to-black shadow-[0_12px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:ring-2 hover:ring-black/40 sm:h-11 sm:w-11 md:h-14 md:w-14"
             >
               {/* Wadah putih kecil di tengah bola hitam agar logo Express/Next/GitHub tetap terlihat jelas */}
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1 shadow-inner md:h-8 md:w-8">
+              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 shadow-inner sm:h-6 sm:w-6 sm:p-1 md:h-8 md:w-8">
                 <img
                   src={tech.logo}
                   alt={tech.name}

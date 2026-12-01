@@ -191,7 +191,7 @@ const DraggablePhoto = () => {
 
   return (
     <div
-      className={`absolute left-1/2 top-[124px] -ml-[150px] z-30 h-[620px] w-[300px] ${
+      className={`absolute left-1/2 top-[130px] -ml-[150px] z-30 h-[620px] w-[300px] origin-top scale-[0.62] sm:top-[155px] sm:scale-[0.8] md:top-[124px] md:scale-100 ${
         isSwinging && !isDragging && !isReturning
           ? "animate-rope-swing"
           : ""
@@ -262,7 +262,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full overflow-hidden bg-white px-5 py-20 text-black md:px-10"
+      className="relative min-h-screen w-full overflow-hidden bg-white px-4 pt-20 pb-14 text-black sm:px-5 md:px-10 md:py-20"
     >
       {/* Background Text */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -272,8 +272,8 @@ const About = () => {
       </div>
 
       {/* ABOUT LABEL */}
-      <div className="relative z-20 mx-auto mb-12 flex w-fit flex-col items-center">
-        <div className="rounded-full bg-black px-8 py-3 font-bbh text-sm text-white">
+      <div className="relative z-20 mx-auto mb-8 flex w-fit flex-col items-center sm:mb-12">
+        <div className="rounded-full bg-black px-6 py-2.5 font-bbh text-xs text-white sm:px-8 sm:py-3 sm:text-sm">
           ABOUT
         </div>
       </div>
@@ -282,11 +282,11 @@ const About = () => {
       <DraggablePhoto />
 
       {/* CONTENT */}
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-3 md:gap-5">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 sm:gap-10 md:grid-cols-3 md:gap-5">
 
         {/* LEFT CONTENT */}
         <div className="order-2 md:order-1">
-          <h1 className="font-bbh text-3xl uppercase leading-[1.05] tracking-tight text-black md:text-4xl lg:text-3xl">
+          <h1 className="font-bbh text-2xl uppercase leading-[1.05] tracking-tight text-black sm:text-3xl md:text-4xl lg:text-3xl">
             HI I'M FEBRU
             <br />
             FERDIANSYAH
@@ -300,18 +300,18 @@ const About = () => {
 
           <a
             href="#project"
-            className="mt-5 inline-flex rounded-full bg-black px-7 py-3 font-bbh text-xs text-white transition duration-300 hover:-translate-y-1 hover:bg-gray-500"
+            className="mt-4 inline-flex rounded-full bg-black px-6 py-2.5 font-bbh text-[11px] text-white transition duration-300 hover:-translate-y-1 hover:bg-gray-500 sm:mt-5 sm:px-7 sm:py-3 sm:text-xs"
           >
             VIEW PROJECT
           </a>
         </div>
 
         {/* CENTER SPACE */}
-        <div className="order-1 h-[620px] md:order-2"></div>
+        <div className="order-1 h-[400px] sm:h-[500px] md:order-2 md:h-[620px]"></div>
 
         {/* RIGHT CONTENT */}
         <div className="order-3 md:order-3">
-          <p className="text-lg font-semibold leading-snug text-black md:text-base lg:text-2xl">
+          <p className="text-base font-semibold leading-snug text-black sm:text-lg md:text-base lg:text-2xl">
             Computer Science student at Cakrawala University specializing in{" "}
             <span className="font-extrabold">
               Full-Stack Development, Database Systems, and UI/UX Design.
