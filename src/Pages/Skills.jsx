@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../context/useLanguage";
+import Reveal from "../componets/Reveal";
 
 const techCategories = [
   {
@@ -255,7 +256,7 @@ const TechnicalOrbit = () => {
     >
       {/* ================= TOP FILTER TABS ================= */}
       <div>
-        <div className="flex flex-wrap items-center gap-2 border-b border-black/15 pb-6 sm:gap-3 sm:pb-8">
+        <Reveal className="flex flex-wrap items-center gap-2 border-b border-black/15 pb-6 sm:gap-3 sm:pb-8">
           {techCategories.map((cat) => {
             const isSelected = activeTab === cat.id;
             return (
@@ -273,10 +274,10 @@ const TechnicalOrbit = () => {
               </button>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* ================= SECTION TITLE ================= */}
-        <div className="mt-8">
+        <Reveal direction="right" delay={140} className="mt-8">
           <p className="font-mono text-[10px] tracking-[0.2em] text-black/50 uppercase">
             {t.skills.orbital}
           </p>
@@ -286,7 +287,7 @@ const TechnicalOrbit = () => {
           <p className="mt-1 font-mono text-xs text-black/50">
             {t.skills.hint}
           </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* ================= ORBITAL SYSTEM AREA ================= */}

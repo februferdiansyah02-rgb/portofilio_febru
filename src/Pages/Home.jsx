@@ -5,6 +5,7 @@ import About from "./About";
 import Project from "./Project";
 import Skills from "./Skills";
 import { useLanguage } from "../context/useLanguage";
+import Reveal from "../componets/Reveal";
 
 const Home = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -40,31 +41,41 @@ const Home = () => {
           {/* Left Content */}
           <div className="relative z-20 w-full pb-24 md:w-3/5 md:pb-0">
             {/* Name */}
-            <h1 className="font-anton text-[2.6rem] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[0.85] lg:text-9xl">
+            <Reveal
+              as="h1"
+              className="font-anton text-[2.6rem] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[0.85] lg:text-9xl"
+            >
               {t.home.greetingLine1}
               <br />
               {t.home.greetingLine2}
-            </h1>
+            </Reveal>
 
             {/* Profession */}
-            <h2
-              key={roleIndex}
-              className="font-anton mt-3 text-base font-extrabold uppercase text-[#c6b5b5] animate-[fadeIn_0.6s_ease-in-out] sm:text-xl md:ml-10 md:text-5xl"
-            >
-              {roles[roleIndex]}
-            </h2>
+            <Reveal delay={120}>
+              <h2
+                key={roleIndex}
+                className="font-anton mt-3 text-base font-extrabold uppercase text-[#c6b5b5] animate-[fadeIn_0.6s_ease-in-out] sm:text-xl md:ml-10 md:text-5xl"
+              >
+                {roles[roleIndex]}
+              </h2>
+            </Reveal>
 
             {/* Download CV */}
-            <a
+            <Reveal
+              as="a"
+              delay={220}
               href="Assets/CV_Febru_Ferdiansyah.pdf"
               download
               className="mt-6 inline-flex items-center justify-center rounded-2xl border border-black bg-white/40 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black sm:mt-7 sm:px-6 sm:py-3 sm:text-base md:text-lg"
             >
               {t.home.downloadCv}
-            </a>
+            </Reveal>
 
             {/* Social Media */}
-            <div className="relative mt-8 flex items-center gap-5 sm:mt-10 sm:gap-8 md:gap-10">
+            <Reveal
+              delay={320}
+              className="relative mt-8 flex items-center gap-5 sm:mt-10 sm:gap-8 md:gap-10"
+            >
               {/* WhatsApp */}
               <a
                 href="https://wa.me/6282287196964"
@@ -147,7 +158,7 @@ const Home = () => {
                   />
                 </svg>
               </a>
-            </div>
+            </Reveal>
           </div>
 
           {/* Profile Image */}

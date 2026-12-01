@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { getProjects } from '../componets/ProjectData';
 import { ProjectProcessModal } from '../componets/ProjectProsesModal';
 import { useLanguage } from '../context/useLanguage';
+import Reveal from '../componets/Reveal';
 
 export const Project = () => {
   const { language, t } = useLanguage();
@@ -40,7 +41,8 @@ export const Project = () => {
         <span className="text-[28vw]">DEV</span>
       </div>
 
-      <div
+      <Reveal
+        direction="right"
         className="relative z-10 w-full max-w-4xl h-[470px] flex items-center justify-center cursor-grab active:cursor-grabbing"
         style={{ perspective: '1400px' }}
         onPointerDown={handlePointerDown}
@@ -157,9 +159,9 @@ export const Project = () => {
             </div>
           );
         })}
-      </div>
+      </Reveal>
 
-      <div className="relative z-10 flex items-center gap-4 mt-6">
+      <Reveal delay={180} className="relative z-10 flex items-center gap-4 mt-6">
         <button
           onClick={handlePrev}
           className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-300 transition"
@@ -184,7 +186,7 @@ export const Project = () => {
         >
           {t.project.next}
         </button>
-      </div>
+      </Reveal>
 
       <ProjectProcessModal
         project={selectedProject}

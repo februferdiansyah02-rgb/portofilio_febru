@@ -1,7 +1,8 @@
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import fotoabout from "../assets/foto_about.png";
 import { useLanguage } from "../context/useLanguage";
+import Reveal from "../componets/Reveal";
 
 
 
@@ -275,11 +276,11 @@ const About = () => {
       </div>
 
       {/* ABOUT LABEL */}
-      <div className="relative z-20 mx-auto mb-8 flex w-fit flex-col items-center sm:mb-12">
+      <Reveal className="relative z-20 mx-auto mb-8 flex w-fit flex-col items-center sm:mb-12">
         <div className="rounded-full bg-black px-6 py-2.5 font-bbh text-xs text-white sm:px-8 sm:py-3 sm:text-sm">
           {t.about.label}
         </div>
-      </div>
+      </Reveal>
 
       {/* FOTO MENGGANTUNG DARI JUDUL ABOUT */}
       <DraggablePhoto />
@@ -291,19 +292,25 @@ const About = () => {
         <div className="order-2 md:order-1">
           <h1 className="font-bbh text-2xl uppercase leading-[1.05] tracking-tight text-black sm:text-3xl md:text-4xl lg:text-3xl">
             {t.about.heading.map((line, idx) => (
-              <React.Fragment key={line}>
+              <Reveal
+                as="span"
+                key={`${line}-${idx}`}
+                className="block"
+                delay={idx * 110}
+              >
                 {line}
-                {idx < t.about.heading.length - 1 && <br />}
-              </React.Fragment>
+              </Reveal>
             ))}
           </h1>
 
-          <a
+          <Reveal
+            as="a"
+            delay={t.about.heading.length * 110}
             href="#project"
             className="mt-4 inline-flex rounded-full bg-black px-6 py-2.5 font-bbh text-[11px] text-white transition duration-300 hover:-translate-y-1 hover:bg-gray-500 sm:mt-5 sm:px-7 sm:py-3 sm:text-xs"
           >
             {t.about.viewProject}
-          </a>
+          </Reveal>
         </div>
 
         {/* CENTER SPACE */}
@@ -311,11 +318,16 @@ const About = () => {
 
         {/* RIGHT CONTENT */}
         <div className="order-3 md:order-3">
-          <p className="text-base font-semibold leading-snug text-black sm:text-lg md:text-base lg:text-2xl">
+          <Reveal
+            as="p"
+            direction="right"
+            delay={160}
+            className="text-base font-semibold leading-snug text-black sm:text-lg md:text-base lg:text-2xl"
+          >
             {t.about.intro}
             <span className="font-extrabold">{t.about.highlight}</span>
             {t.about.outro}
-          </p>
+          </Reveal>
         </div>
 
       </div>
