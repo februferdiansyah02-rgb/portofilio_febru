@@ -4,18 +4,12 @@ import fotoSaya from "../assets/foto_saya.png";
 import About from "./About";
 import Project from "./Project";
 import Skills from "./Skills";
-
-const roles = [
-  "Full Stack Developer",
-  "Frontend Developer",
-  "Backend Developer",
-  "Computer Science Student",
-  "UI/UX Designer",
-  "Data Analyst",
-];
+import { useLanguage } from "../context/useLanguage";
 
 const Home = () => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const { t } = useLanguage();
+  const roles = t.home.roles;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -23,7 +17,7 @@ const Home = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [roles.length]);
 
   return (
     <main className="relative min-h-screen w-full">
@@ -47,9 +41,9 @@ const Home = () => {
           <div className="relative z-20 w-full pb-24 md:w-3/5 md:pb-0">
             {/* Name */}
             <h1 className="font-anton text-[2.6rem] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[0.85] lg:text-9xl">
-              HI I'M FEBRU
+              {t.home.greetingLine1}
               <br />
-              FERDIANSYAH
+              {t.home.greetingLine2}
             </h1>
 
             {/* Profession */}
@@ -66,7 +60,7 @@ const Home = () => {
               download
               className="mt-6 inline-flex items-center justify-center rounded-2xl border border-black bg-white/40 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black sm:mt-7 sm:px-6 sm:py-3 sm:text-base md:text-lg"
             >
-              DOWNLOAD CV
+              {t.home.downloadCv}
             </a>
 
             {/* Social Media */}

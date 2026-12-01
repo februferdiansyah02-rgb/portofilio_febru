@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import fotoabout from "../assets/foto_about.png";
+import { useLanguage } from "../context/useLanguage";
 
 
 
@@ -259,6 +260,8 @@ const DraggablePhoto = () => {
 
 // ================= ABOUT SECTION =================
 const About = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       id="about"
@@ -274,7 +277,7 @@ const About = () => {
       {/* ABOUT LABEL */}
       <div className="relative z-20 mx-auto mb-8 flex w-fit flex-col items-center sm:mb-12">
         <div className="rounded-full bg-black px-6 py-2.5 font-bbh text-xs text-white sm:px-8 sm:py-3 sm:text-sm">
-          ABOUT
+          {t.about.label}
         </div>
       </div>
 
@@ -287,22 +290,19 @@ const About = () => {
         {/* LEFT CONTENT */}
         <div className="order-2 md:order-1">
           <h1 className="font-bbh text-2xl uppercase leading-[1.05] tracking-tight text-black sm:text-3xl md:text-4xl lg:text-3xl">
-            HI I'M FEBRU
-            <br />
-            FERDIANSYAH
-            <br />
-            COMPUTER
-            <br />
-            SCIENCE
-            <br />
-            STUDENT
+            {t.about.heading.map((line, idx) => (
+              <React.Fragment key={line}>
+                {line}
+                {idx < t.about.heading.length - 1 && <br />}
+              </React.Fragment>
+            ))}
           </h1>
 
           <a
             href="#project"
             className="mt-4 inline-flex rounded-full bg-black px-6 py-2.5 font-bbh text-[11px] text-white transition duration-300 hover:-translate-y-1 hover:bg-gray-500 sm:mt-5 sm:px-7 sm:py-3 sm:text-xs"
           >
-            VIEW PROJECT
+            {t.about.viewProject}
           </a>
         </div>
 
@@ -312,13 +312,9 @@ const About = () => {
         {/* RIGHT CONTENT */}
         <div className="order-3 md:order-3">
           <p className="text-base font-semibold leading-snug text-black sm:text-lg md:text-base lg:text-2xl">
-            Computer Science student at Cakrawala University specializing in{" "}
-            <span className="font-extrabold">
-              Full-Stack Development, Database Systems, and UI/UX Design.
-            </span>{" "}
-            Passionate about solving complex problems—especially in Back-End
-            architecture—and turning creative ideas into efficient, meaningful
-            digital experiences.
+            {t.about.intro}
+            <span className="font-extrabold">{t.about.highlight}</span>
+            {t.about.outro}
           </p>
         </div>
 

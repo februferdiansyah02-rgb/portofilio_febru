@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useLanguage } from "../context/useLanguage";
 
 const techCategories = [
   {
@@ -176,6 +177,7 @@ const innerOrbitDecor = [
 ];
 
 const TechnicalOrbit = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("languages");
   const [angleOffset, setAngleOffset] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -266,7 +268,7 @@ const TechnicalOrbit = () => {
                     : "border-black/20 bg-transparent text-[#1a1a1a] hover:border-black/60"
                 }`}
               >
-                <span>{cat.label}</span>
+                <span>{t.skills.categories[cat.id]}</span>
                 <sup className="text-[9px] opacity-60">{cat.items.length}</sup>
               </button>
             );
@@ -276,13 +278,13 @@ const TechnicalOrbit = () => {
         {/* ================= SECTION TITLE ================= */}
         <div className="mt-8">
           <p className="font-mono text-[10px] tracking-[0.2em] text-black/50 uppercase">
-            ORBITAL SYSTEM
+            {t.skills.orbital}
           </p>
           <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-[#1a1a1a] sm:text-3xl md:text-4xl">
-            {currentCategory.label}
+            {t.skills.categories[currentCategory.id]}
           </h2>
           <p className="mt-1 font-mono text-xs text-black/50">
-            Hover to pause • Drag to rotate
+            {t.skills.hint}
           </p>
         </div>
       </div>
@@ -351,13 +353,13 @@ const TechnicalOrbit = () => {
           className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#3d3d3d] via-[#1c1c1c] to-black text-center text-white shadow-[0_25px_50px_rgba(0,0,0,0.45)] sm:h-40 sm:w-40 md:h-52 md:w-52"
         >
           <span className="font-mono text-[9px] tracking-[0.2em] text-white/50 uppercase">
-            THE CORE
+            {t.skills.core}
           </span>
           <h3 className="mt-1 font-sans text-xl leading-none font-black tracking-tight sm:text-2xl md:text-3xl">
-            FULL <br /> STACK
+            {t.skills.coreTitle}
           </h3>
           <span className="mt-2 font-mono text-[9px] tracking-[0.15em] text-white/40 uppercase">
-            DEVELOPER
+            {t.skills.coreRole}
           </span>
         </div>
 

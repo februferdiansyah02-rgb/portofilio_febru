@@ -1,11 +1,14 @@
 import React from "react";
 import Home from "./Pages/Home.jsx";
+import { LanguageProvider } from "./context/LanguageContext.jsx";
 
 function App() {
   return (
-    <div>
-      <Home />
-    </div>
+    <LanguageProvider>
+      <div>
+        <Home />
+      </div>
+    </LanguageProvider>
   );
 }
 

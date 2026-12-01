@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useLanguage } from '../context/useLanguage';
 
 export const ProjectProcessModal = ({
   project,
@@ -6,6 +7,7 @@ export const ProjectProcessModal = ({
   onClose,
   onSelectProject,
 }) => {
+  const { t } = useLanguage();
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export const ProjectProcessModal = ({
           className="flex items-center gap-2 text-neutral-300 hover:text-white transition cursor-pointer"
         >
           <span>←</span>
-          <span>BACK TO WORK</span>
+          <span>{t.modal.back}</span>
         </button>
 
         <div className="hidden sm:flex items-center gap-3 text-neutral-400">
@@ -72,7 +74,7 @@ export const ProjectProcessModal = ({
               rel="noreferrer"
               className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-neutral-200 transition"
             >
-              <span>View Source Code</span>
+              <span>{t.modal.viewSource}</span>
               <span>↗</span>
             </a>
           </div>
@@ -80,7 +82,7 @@ export const ProjectProcessModal = ({
           <div className="lg:col-span-7 grid grid-cols-2 gap-y-6 gap-x-8 text-sm">
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                CLIENT
+                {t.modal.client}
               </span>
               <span className="font-medium text-neutral-200">
                 {project.client}
@@ -88,7 +90,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                YEAR
+                {t.modal.year}
               </span>
               <span className="font-medium text-neutral-200">
                 {project.year}
@@ -96,7 +98,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                ROLE
+                {t.modal.role}
               </span>
               <span className="font-medium text-neutral-200">
                 {project.role}
@@ -104,7 +106,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                DURATION
+                {t.modal.duration}
               </span>
               <span className="font-medium text-neutral-200">
                 {project.duration}
@@ -123,7 +125,7 @@ export const ProjectProcessModal = ({
           </div>
           <div className="flex justify-between items-center mt-3 text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
             <span>{project.fig1Caption}</span>
-            <span>SCROLL TO EXPLORE</span>
+            <span>{t.modal.scroll}</span>
           </div>
         </div>
       </section>
@@ -135,7 +137,7 @@ export const ProjectProcessModal = ({
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (01)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">Overview</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t.modal.overview}</h2>
             </div>
             <div className="lg:col-span-8">
               <p className="text-xl sm:text-2xl md:text-3xl font-medium leading-snug tracking-tight text-neutral-900">
@@ -164,12 +166,12 @@ export const ProjectProcessModal = ({
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (02)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">Brief</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t.modal.brief}</h2>
             </div>
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-7 rounded-2xl bg-white border border-black/10 shadow-sm">
                 <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-neutral-100 text-neutral-600 mb-4">
-                  THE CHALLENGE
+                  {t.modal.challenge}
                 </span>
                 <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
                   {project.challenge}
@@ -177,7 +179,7 @@ export const ProjectProcessModal = ({
               </div>
               <div className="p-7 rounded-2xl bg-[#111111] text-white shadow-sm">
                 <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-white/10 text-neutral-300 mb-4">
-                  THE SOLUTION
+                  {t.modal.solution}
                 </span>
                 <p className="text-sm sm:text-base text-neutral-200 leading-relaxed">
                   {project.solution}
@@ -191,7 +193,7 @@ export const ProjectProcessModal = ({
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (03)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">Process</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t.modal.process}</h2>
             </div>
             <div className="lg:col-span-8 relative">
               <div className="hidden sm:block absolute top-5 left-5 right-5 h-[1px] bg-black/15" />
@@ -218,7 +220,7 @@ export const ProjectProcessModal = ({
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (04)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">Features</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t.modal.features}</h2>
             </div>
             <div className="lg:col-span-8 divide-y divide-black/10 border-t border-b border-black/10">
               {project.features.map((feat, idx) => (
@@ -245,7 +247,7 @@ export const ProjectProcessModal = ({
             <span className="block text-xs font-mono text-neutral-500 mb-1">
               (05)
             </span>
-            <h2 className="text-xl font-semibold tracking-tight">Impact</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{t.modal.impact}</h2>
           </div>
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {project.impacts.map((metric, idx) => (
@@ -270,7 +272,7 @@ export const ProjectProcessModal = ({
                 (06)
               </span>
               <h2 className="text-xl font-semibold tracking-tight">
-                Tech stack
+                {t.modal.tech}
               </h2>
             </div>
             <div className="lg:col-span-8 flex flex-wrap gap-3">
@@ -303,7 +305,7 @@ export const ProjectProcessModal = ({
         >
           <div className="max-w-6xl mx-auto relative z-10">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-400 group-hover:text-white transition mb-4">
-              <span>NEXT PROJECT</span>
+              <span>{t.modal.nextProject}</span>
               <span className="group-hover:translate-x-1 transition-transform">
                 →
               </span>

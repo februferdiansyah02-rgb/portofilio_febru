@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { projectsData } from '../componets/ProjectData';
+import { getProjects } from '../componets/ProjectData';
 import { ProjectProcessModal } from '../componets/ProjectProsesModal';
+import { useLanguage } from '../context/useLanguage';
 
 export const Project = () => {
+  const { language, t } = useLanguage();
+  const projectsData = getProjects(language);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragStartX, setDragStartX] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -148,7 +151,7 @@ export const Project = () => {
                       : 'bg-white/5 text-neutral-400 hover:bg-white/10'
                   }`}
                 >
-                  {isActive ? 'View project ↗' : 'Click to Focus'}
+                  {isActive ? t.project.view : t.project.focus}
                 </button>
               </div>
             </div>
@@ -161,7 +164,7 @@ export const Project = () => {
           onClick={handlePrev}
           className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-300 transition"
         >
-          ← Prev
+          {t.project.prev}
         </button>
         <div className="flex gap-2">
           {projectsData.map((_, idx) => (
@@ -179,7 +182,7 @@ export const Project = () => {
           onClick={handleNext}
           className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-neutral-300 transition"
         >
-          Next →
+          {t.project.next}
         </button>
       </div>
 
