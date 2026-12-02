@@ -1,5 +1,21 @@
-import React, { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/useLanguage';
+import React, { useEffect, useRef, useState } from 'react';
+
+const TECH_ICONS = {
+  React: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+  TypeScript: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+  JavaScript: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+  'Node.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+  Laravel: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+  PHP: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
+  Python: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+  'Tailwind CSS': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+  PostgreSQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+  MySQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+  MongoDB: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
+  Supabase: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
+  Docker: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  Git: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+};
 
 export const ProjectProcessModal = ({
   project,
@@ -7,12 +23,13 @@ export const ProjectProcessModal = ({
   onClose,
   onSelectProject,
 }) => {
-  const { t } = useLanguage();
   const containerRef = useRef(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+      setScrollProgress(0);
     }
   }, [project]);
 
@@ -25,6 +42,17 @@ export const ProjectProcessModal = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, onClose]);
 
+  const handleScroll = () => {
+    const el = containerRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll <= 0) {
+      setScrollProgress(0);
+      return;
+    }
+    setScrollProgress(Math.min(100, (el.scrollTop / maxScroll) * 100));
+  };
+
   if (!project) return null;
 
   const currentIndex = allProjects.findIndex((item) => item.id === project.id);
@@ -33,24 +61,43 @@ export const ProjectProcessModal = ({
   return (
     <div
       ref={containerRef}
+      onScroll={handleScroll}
       className="fixed inset-0 z-50 overflow-y-auto bg-[#0d0d0d] text-white selection:bg-white selection:text-black"
     >
-      <header className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-12 py-4 bg-[#0d0d0d]/90 backdrop-blur-md border-b border-white/10 text-[11px] font-mono tracking-widest uppercase">
-        <button
-          onClick={onClose}
-          className="flex items-center gap-2 text-neutral-300 hover:text-white transition cursor-pointer"
-        >
-          <span>←</span>
-          <span>{t.modal.back}</span>
-        </button>
+      <header className="sticky top-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10">
+        <div className="flex items-center justify-between px-6 sm:px-12 py-3.5 text-[11px] font-mono tracking-widest uppercase">
+          <button
+            onClick={onClose}
+            className="flex items-center gap-2 text-neutral-300 hover:text-white transition cursor-pointer"
+          >
+            <span>←</span>
+            <span>BACK TO WORK</span>
+          </button>
 
-        <div className="hidden sm:flex items-center gap-3 text-neutral-400">
-          <span>0{project.id}</span>
-          <span className="text-white font-semibold">{project.title}</span>
+          <div className="hidden sm:flex items-center gap-3 text-neutral-400">
+            <span>0{project.id}</span>
+            <span className="text-white font-semibold">{project.title}</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-neutral-400">
+              0{project.id} / 0{allProjects.length}
+            </span>
+            <button
+              onClick={onClose}
+              aria-label="Close case study"
+              className="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-neutral-300 hover:bg-white hover:text-black transition cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
-        <div className="text-neutral-400">
-          0{project.id} / 0{allProjects.length}
+        <div className="w-full h-[2px] bg-white/10">
+          <div
+            className="h-full bg-white transition-all duration-150 ease-out"
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
       </header>
 
@@ -74,7 +121,7 @@ export const ProjectProcessModal = ({
               rel="noreferrer"
               className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-neutral-200 transition"
             >
-              <span>{t.modal.viewSource}</span>
+              <span>View Live / Repository</span>
               <span>↗</span>
             </a>
           </div>
@@ -82,7 +129,7 @@ export const ProjectProcessModal = ({
           <div className="lg:col-span-7 grid grid-cols-2 gap-y-6 gap-x-8 text-sm">
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                {t.modal.client}
+                CLIENT
               </span>
               <span className="font-medium text-neutral-200">
                 {project.client}
@@ -90,7 +137,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                {t.modal.year}
+                YEAR
               </span>
               <span className="font-medium text-neutral-200">
                 {project.year}
@@ -98,7 +145,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                {t.modal.role}
+                ROLE
               </span>
               <span className="font-medium text-neutral-200">
                 {project.role}
@@ -106,7 +153,7 @@ export const ProjectProcessModal = ({
             </div>
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
-                {t.modal.duration}
+                DURATION
               </span>
               <span className="font-medium text-neutral-200">
                 {project.duration}
@@ -115,29 +162,29 @@ export const ProjectProcessModal = ({
           </div>
         </div>
 
-        <div className="mt-14">
-          <div className="w-full h-[260px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/15 bg-neutral-900">
+        <div className="mt-16">
+          <div className="w-full h-[260px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/15 bg-neutral-900 shadow-2xl transform -rotate-[1deg] hover:rotate-0 transition-transform duration-500">
             <img
               src={project.image}
               alt={project.title}
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="flex justify-between items-center mt-3 text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
+          <div className="flex justify-between items-center mt-5 text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
             <span>{project.fig1Caption}</span>
-            <span>{t.modal.scroll}</span>
+            <span>SCROLL TO EXPLORE ↓</span>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f4f4f4] text-[#111111] py-20 sm:py-28">
+      <section className="bg-[#f4f4f2] text-[#111111] py-20 sm:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-12 space-y-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (01)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">{t.modal.overview}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Overview</h2>
             </div>
             <div className="lg:col-span-8">
               <p className="text-xl sm:text-2xl md:text-3xl font-medium leading-snug tracking-tight text-neutral-900">
@@ -148,7 +195,7 @@ export const ProjectProcessModal = ({
 
           {project.secondaryImage && (
             <div>
-              <div className="w-full h-[240px] sm:h-[400px] rounded-2xl overflow-hidden bg-neutral-200">
+              <div className="w-full h-[240px] sm:h-[420px] rounded-2xl overflow-hidden bg-neutral-200">
                 <img
                   src={project.secondaryImage}
                   alt={project.fig2Caption}
@@ -166,20 +213,20 @@ export const ProjectProcessModal = ({
               <span className="block text-xs font-mono text-neutral-400 mb-1">
                 (02)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">{t.modal.brief}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Brief</h2>
             </div>
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-7 rounded-2xl bg-white border border-black/10 shadow-sm">
-                <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-neutral-100 text-neutral-600 mb-4">
-                  {t.modal.challenge}
+                <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full border border-black/15 text-neutral-600 mb-5">
+                  THE CHALLENGE
                 </span>
                 <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
                   {project.challenge}
                 </p>
               </div>
               <div className="p-7 rounded-2xl bg-[#111111] text-white shadow-sm">
-                <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-white/10 text-neutral-300 mb-4">
-                  {t.modal.solution}
+                <span className="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/10 text-neutral-300 mb-5">
+                  THE SOLUTION
                 </span>
                 <p className="text-sm sm:text-base text-neutral-200 leading-relaxed">
                   {project.solution}
@@ -188,21 +235,114 @@ export const ProjectProcessModal = ({
             </div>
           </div>
 
+          {/* (03) DESKTOP & MOBILE DENGAN FRAME MACBOOK & IPHONE */}
+          <div className="pt-12 border-t border-black/10 space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-4">
+                <span className="block text-xs font-mono text-neutral-400 mb-1">
+                  (03)
+                </span>
+                <h2 className="text-xl font-semibold tracking-tight">
+                  Desktop &amp; Mobile
+                </h2>
+              </div>
+              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <p className="md:col-span-6 text-sm sm:text-base text-neutral-700 leading-relaxed">
+                  {project.responsiveIntro}
+                </p>
+                <div className="md:col-span-6 grid grid-cols-3 gap-4">
+                  {project.responsiveStats?.map((stat, i) => (
+                    <div key={i}>
+                      <div className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+                        {stat.value}
+                      </div>
+                      <div className="text-[9px] font-mono uppercase tracking-wider text-neutral-500 mt-1 leading-tight">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="relative flex flex-col md:flex-row items-center md:items-end justify-center pt-6 pb-2">
+              <div className="w-full md:w-[78%] flex flex-col items-center">
+                <div className="w-full rounded-t-2xl bg-[#141414] p-2.5 sm:p-3 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] border border-neutral-800">
+                  <div className="flex items-center gap-2 px-3 py-2 bg-[#1e1e1e] rounded-t-lg border-b border-white/5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                    </div>
+                    <div className="mx-auto px-4 py-0.5 rounded-md bg-black/40 border border-white/5 text-[10px] font-mono text-neutral-400 truncate max-w-[220px]">
+                      https://{project.appUrl}
+                    </div>
+                  </div>
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-b-lg bg-neutral-900">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} Desktop`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="w-[104%] h-3 sm:h-3.5 bg-gradient-to-b from-neutral-300 via-neutral-200 to-neutral-400 rounded-b-xl shadow-md relative flex justify-center">
+                  <div className="w-16 sm:w-24 h-1 bg-neutral-400/80 rounded-b-md" />
+                </div>
+              </div>
+
+              <div className="relative mt-8 md:mt-0 md:-ml-16 md:-mb-2 w-[215px] sm:w-[230px] shrink-0 z-20">
+                <div className="absolute -left-[3px] top-24 w-[3px] h-7 bg-neutral-700 rounded-l-sm" />
+                <div className="absolute -left-[3px] top-34 w-[3px] h-11 bg-neutral-700 rounded-l-sm" />
+                <div className="absolute -left-[3px] top-48 w-[3px] h-11 bg-neutral-700 rounded-l-sm" />
+                <div className="absolute -right-[3px] top-36 w-[3px] h-14 bg-neutral-700 rounded-r-sm" />
+
+                <div className="rounded-[42px] bg-gradient-to-b from-neutral-700 via-neutral-900 to-neutral-800 p-[3px] shadow-[0_30px_60px_-12px_rgba(0,0,0,0.65)]">
+                  <div className="rounded-[39px] bg-[#0a0a0a] p-2.5">
+                    <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[31px] bg-neutral-900">
+                      <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-20 h-5 bg-black rounded-full flex items-center justify-end px-2 border border-white/5">
+                        <span className="w-2 h-2 rounded-full bg-[#1a1a2e] ring-1 ring-white/10" />
+                      </div>
+
+                      <img
+                        src={project.mobileImage || project.image}
+                        alt={`${project.title} Mobile`}
+                        className="w-full h-full object-cover object-top"
+                      />
+
+                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-24 h-1 bg-white/80 rounded-full shadow-sm" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center text-[10px] font-mono tracking-widest text-neutral-500 uppercase pt-2">
+              <span className="px-3 py-1 rounded-full bg-white border border-black/10">
+                DESKTOP — 1440PX
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white border border-black/10">
+                MOBILE — IPHONE 390PX
+              </span>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (03)
+                (04)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">{t.modal.process}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Process</h2>
             </div>
             <div className="lg:col-span-8 relative">
-              <div className="hidden sm:block absolute top-5 left-5 right-5 h-[1px] bg-black/15" />
+              <div className="hidden sm:block absolute top-3 left-3 right-3 h-[1px] bg-black/15" />
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 relative">
                 {project.process.map((item) => (
                   <div key={item.step}>
-                    <div className="w-10 h-10 rounded-full bg-[#f4f4f4] border border-black/25 flex items-center justify-center text-xs font-mono font-semibold mb-4">
+                    <div className="w-6 h-6 rounded-full bg-[#f4f4f2] border-2 border-neutral-900 mb-4" />
+                    <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1">
                       {item.step}
-                    </div>
+                    </span>
                     <h3 className="text-base font-bold text-neutral-900 mb-2">
                       {item.title}
                     </h3>
@@ -218,9 +358,9 @@ export const ProjectProcessModal = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (04)
+                (05)
               </span>
-              <h2 className="text-xl font-semibold tracking-tight">{t.modal.features}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Features</h2>
             </div>
             <div className="lg:col-span-8 divide-y divide-black/10 border-t border-b border-black/10">
               {project.features.map((feat, idx) => (
@@ -245,9 +385,9 @@ export const ProjectProcessModal = ({
         <div className="max-w-6xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4">
             <span className="block text-xs font-mono text-neutral-500 mb-1">
-              (05)
+              (06)
             </span>
-            <h2 className="text-xl font-semibold tracking-tight">{t.modal.impact}</h2>
+            <h2 className="text-xl font-semibold tracking-tight">Impact</h2>
           </div>
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {project.impacts.map((metric, idx) => (
@@ -264,32 +404,42 @@ export const ProjectProcessModal = ({
         </div>
       </section>
 
-      <section className="bg-[#f4f4f4] text-[#111111] py-20 sm:py-24">
+      <section className="bg-[#f4f4f2] text-[#111111] py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-6 sm:px-12 space-y-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (06)
+                (07)
               </span>
               <h2 className="text-xl font-semibold tracking-tight">
-                {t.modal.tech}
+                Tech stack
               </h2>
             </div>
             <div className="lg:col-span-8 flex flex-wrap gap-3">
               {project.tech.map((item) => (
                 <span
                   key={item}
-                  className="px-4 py-2 rounded-lg bg-white border border-black/15 text-sm font-medium text-neutral-800 hover:bg-[#111111] hover:text-white transition-colors duration-200"
+                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-black/15 text-sm font-medium text-neutral-800 hover:bg-[#111111] hover:text-white transition-colors duration-200 shadow-xs"
                 >
-                  {item}
+                  {TECH_ICONS[item] && (
+                    <img
+                      src={TECH_ICONS[item]}
+                      alt={item}
+                      className="w-4 h-4 object-contain"
+                    />
+                  )}
+                  <span>{item}</span>
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="max-w-3xl mx-auto text-center py-8">
+          <div className="max-w-3xl mx-auto text-center pt-12 border-t border-black/10">
+            <div className="text-5xl font-serif text-neutral-300 leading-none mb-4">
+              “
+            </div>
             <blockquote className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 leading-snug mb-6">
-              “{project.quote}”
+              {project.quote}
             </blockquote>
             <cite className="not-italic text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-500">
               {project.quoteAuthor}
@@ -303,19 +453,29 @@ export const ProjectProcessModal = ({
           onClick={() => onSelectProject(nextProject)}
           className="relative bg-[#0d0d0d] text-white py-24 sm:py-32 px-6 sm:px-12 border-t border-white/10 cursor-pointer group overflow-hidden"
         >
-          <div className="max-w-6xl mx-auto relative z-10">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-400 group-hover:text-white transition mb-4">
-              <span>{t.modal.nextProject}</span>
-              <span className="group-hover:translate-x-1 transition-transform">
-                →
+          <img
+            src={nextProject.image}
+            alt={nextProject.title}
+            className="absolute inset-0 w-full h-full object-cover opacity-20 grayscale group-hover:scale-105 group-hover:opacity-30 transition-all duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/70 to-transparent" />
+
+          <div className="max-w-6xl mx-auto relative z-10 flex items-end justify-between gap-6">
+            <div>
+              <span className="inline-block text-xs font-mono uppercase tracking-widest text-neutral-400 group-hover:text-white transition mb-4">
+                NEXT PROJECT — 0{nextProject.id}
               </span>
-            </span>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white group-hover:text-neutral-300 transition">
-              {nextProject.title}
-            </h2>
-            <span className="block mt-4 text-xs font-mono uppercase tracking-widest text-neutral-500">
-              {nextProject.category}
-            </span>
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white group-hover:text-neutral-200 transition">
+                {nextProject.title}
+              </h2>
+              <span className="block mt-4 text-xs font-mono uppercase tracking-widest text-neutral-400">
+                {nextProject.category}
+              </span>
+            </div>
+
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/25 flex items-center justify-center text-lg group-hover:bg-white group-hover:text-black group-hover:translate-x-1 transition-all shrink-0">
+              →
+            </div>
           </div>
         </section>
       )}

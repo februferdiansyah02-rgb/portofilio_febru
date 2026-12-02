@@ -17,15 +17,24 @@ const Home = () => {
   const { t } = useLanguage();
   const roles = t.home.roles;
 
-  const line1Scramble = useTextScramble(t.home.greetingLine1);
-  const line2Scramble = useTextScramble(t.home.greetingLine2);
-  const roleScramble = useTextScramble(roles[roleIndex]);
+  const {
+    displayText: line1Text,
+    triggerScramble: triggerLine1Scramble,
+  } = useTextScramble(t.home.greetingLine1);
+  const {
+    displayText: line2Text,
+    triggerScramble: triggerLine2Scramble,
+  } = useTextScramble(t.home.greetingLine2);
+  const {
+    displayText: roleText,
+    triggerScramble: triggerRoleScramble,
+  } = useTextScramble(roles[roleIndex]);
 
   const handleTriggerScramble = useCallback(() => {
-    line1Scramble.triggerScramble();
-    line2Scramble.triggerScramble();
-    roleScramble.triggerScramble();
-  }, [line1Scramble, line2Scramble, roleScramble]);
+    triggerLine1Scramble();
+    triggerLine2Scramble();
+    triggerRoleScramble();
+  }, [triggerLine1Scramble, triggerLine2Scramble, triggerRoleScramble]);
 
   const handleIntroComplete = useCallback(() => {
     sessionStorage.setItem("feb_intro_played", "true");
@@ -42,9 +51,9 @@ const Home = () => {
 
   useEffect(() => {
     if (!showIntro) {
-      roleScramble.triggerScramble();
+      triggerRoleScramble();
     }
-  }, [roleIndex, showIntro]);
+  }, [roleIndex, showIntro, triggerRoleScramble]);
 
   return (
     <main className="relative min-h-screen w-full">
@@ -70,13 +79,13 @@ const Home = () => {
         <div className="relative mx-auto flex min-h-screen max-w-7xl items-center px-5 pt-24 sm:px-6 md:px-12 md:pt-28">
           <div className="relative z-20 w-full pb-24 md:w-3/5 md:pb-0">
             <h1 className="font-anton text-[2.6rem] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[0.85] lg:text-9xl">
-              {line1Scramble.displayText}
+              {line1Text}
               <br />
-              {line2Scramble.displayText}
+              {line2Text}
             </h1>
 
             <h2 className="font-anton mt-3 text-base font-extrabold uppercase text-[#c6b5b5] sm:text-xl md:ml-10 md:text-5xl">
-              {roleScramble.displayText}
+              {roleText}
             </h2>
 
             <Reveal

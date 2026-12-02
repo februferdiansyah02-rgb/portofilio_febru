@@ -1,13 +1,15 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789=#&@%';
 
 export const useTextScramble = (finalText) => {
   const [displayText, setDisplayText] = useState(finalText);
+  const [previousText, setPreviousText] = useState(finalText);
 
-  useEffect(() => {
+  if (finalText !== previousText) {
+    setPreviousText(finalText);
     setDisplayText(finalText);
-  }, [finalText]);
+  }
 
   const triggerScramble = useCallback(() => {
     if (!finalText) return;
