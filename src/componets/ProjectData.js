@@ -230,33 +230,30 @@ export const projectsData = [
   {
     id: 4,
     title: 'Hydration Tracker PWA',
-    category: 'Progressive Web App',
+    category: 'Full-Stack Wellness PWA',
     year: '2026',
     role: 'Full-Stack Web Developer',
     duration: '1 month',
     client: 'Personal Wellness PWA',
-    image:
-      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=1200&q=80',
-    secondaryImage:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
-    mobileImage:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
-    fig1Caption: 'FIG 01 — DAILY HYDRATION PROGRESS INTERFACE',
-    fig2Caption: 'FIG 02 — INSTALLABLE PWA EXPERIENCE',
+    image: '/image/hyrdro_trekker.png',
+    secondaryImage: '/image/hydration-analysis-desktop.jpg',
+    mobileImage: '/image/hydration-home-mobile.jpg',
+    fig1Caption: 'FIG 01 — DAILY HYDRATION DASHBOARD & PROGRESS RING',
+    fig2Caption: 'FIG 02 — DAILY, WEEKLY & MONTHLY HYDRATION ANALYTICS',
     description:
-      'An installable Progressive Web App for daily hydration tracking with personalized intake targets and automatic daily resets.',
+      'An installable hydration PWA that logs daily water intake, visualizes progress over time, sends scheduled Web Push reminders, and rewards consistency with points and vouchers.',
     overview:
-      'Busy schedules make it easy to overlook daily water intake. Hydration Tracker delivers a lightweight, installable PWA that calculates personalized targets and logs intake in a single tap.',
+      'Busy schedules make it easy to overlook daily water intake. Hydration Tracker turns that habit into a guided routine: one-tap logging, a visual daily goal, weekly and monthly insights, gentle push reminders, and a reward system that keeps users coming back.',
     challenge:
-      'Delivering a native-like mobile experience directly from the browser while maintaining authenticated progress sync and automatic midnight resets.',
+      'Delivering time-sensitive reminders across browser sessions, keeping hydration data consistent per user, and preventing duplicate reward redemptions while still supporting a native-like, installable experience.',
     solution:
-      'I built a React and Tailwind CSS PWA backed by a Node.js/Express REST API with JWT authentication and automated daily progress reset logic.',
+      'I built a React 19 + Tailwind CSS 4 PWA backed by an Express REST API on Netlify Functions and Supabase PostgreSQL. Authentication uses Supabase Auth, Row Level Security scopes every record to its owner, and SQL RPC functions make reward point deductions and redemptions atomic and idempotent. A scheduled function runs every minute to dispatch Web Push reminders through a Service Worker.',
     responsiveIntro:
-      'Designed mobile-first as an installable PWA. Every ring and quick-log button adapts seamlessly from a 390px phone to a 1440px desktop.',
+      'Designed mobile-first as an installable PWA and scaled up to a full desktop dashboard. Progress rings, quick-log presets, and analytics charts keep the same clarity from a 390px phone to a 1440px display.',
     responsiveStats: [
-      { value: '100%', label: 'PWA INSTALLABLE' },
-      { value: '99', label: 'LIGHTHOUSE MOBILE SCORE' },
-      { value: '1-Tap', label: 'INSTANT INTAKE LOGGING' },
+      { value: '3', label: 'REPORT PERIODS — DAILY / WEEKLY / MONTHLY' },
+      { value: '2', label: 'REMINDER MODES — CUSTOM & AUTO' },
+      { value: '7-Day', label: 'CHECK-IN STREAK WITH BONUS POINTS' },
     ],
     appUrl: 'hyrdretiontreker.netlify.app',
     process: [
@@ -264,43 +261,43 @@ export const projectsData = [
         step: 'PHASE 01',
         title: 'Discovery',
         detail:
-          'Defined personalized hydration formulas based on body weight and daily activity levels.',
+          'Mapped daily hydration habits, target-setting needs, and the reminder patterns users actually respond to.',
       },
       {
         step: 'PHASE 02',
         title: 'Architecture',
         detail:
-          'Built a JWT-secured Node.js & Express API with automated daily progress reset scheduling.',
+          'Designed an Express REST API over Supabase PostgreSQL with RLS policies and SQL RPC functions for atomic reward transactions.',
       },
       {
         step: 'PHASE 03',
         title: 'Interface',
         detail:
-          'Crafted a clean visual progress ring and one-tap beverage presets using Tailwind CSS.',
+          'Built a responsive React + Tailwind dashboard with an SVG progress ring, quick-add presets, and daily/weekly/monthly analytics.',
       },
       {
         step: 'PHASE 04',
         title: 'Launch',
         detail:
-          'Configured Service Workers and deployed to Netlify for instant home-screen installation.',
+          'Configured a Service Worker with VAPID Web Push plus a per-minute scheduled function, then deployed the whole stack to Netlify.',
       },
     ],
     features: [
-      'Personalized daily water intake goal calculator based on user profile',
-      'One-tap intake logging with real-time visual progress feedback',
-      'Automated daily progress reset at midnight without manual clearing',
-      'JWT-authenticated user sessions with persistent hydration history',
-      'Full Progressive Web App support for offline caching and home-screen install',
+      'One-tap water logging (250ml–1L presets and custom amounts) with live progress toward a daily goal',
+      'Daily, weekly, and monthly hydration analytics with streaks and contextual insights',
+      'Custom and automatic reminders delivered as scheduled browser Web Push notifications',
+      'Daily check-in rewards, 7-day streak bonuses, and a point-redemption voucher shop',
+      'Secure multi-user accounts with Supabase Auth, PostgreSQL Row Level Security, and idempotent reward transactions',
     ],
     impacts: [
-      { value: '0.5s', label: 'Instant cold-start via Service Worker' },
-      { value: '1-Tap', label: 'Fastest daily intake logging flow' },
-      { value: '100%', label: 'PWA compliance score on Lighthouse' },
+      { value: '10', label: 'Points earned per daily check-in' },
+      { value: '40', label: 'Bonus points every 7-day streak' },
+      { value: '2', label: 'Reminder modes: custom schedule & auto interval' },
     ],
     quote:
-      'Fast, installable straight from the browser, and effortless to log water intake throughout a busy workday.',
+      'Turned hydration from a forgotten chore into a daily habit — log a glass in one tap, see the progress ring fill, and get a gentle nudge right when it matters.',
     quoteAuthor: 'USER EXPERIENCE — HYDRATION TRACKER',
-    tech: ['React', 'JavaScript', 'Node.js', 'Tailwind CSS', 'Git'],
+    tech: ['React', 'JavaScript', 'Node.js', 'Tailwind CSS', 'Supabase', 'Git'],
     link: 'https://hyrdretiontreker.netlify.app/',
   },
 ];
