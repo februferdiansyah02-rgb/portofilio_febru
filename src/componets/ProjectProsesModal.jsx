@@ -17,6 +17,54 @@ const TECH_ICONS = {
   Git: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
 };
 
+const SCREEN_EXTS = ['png', 'jpg', 'jpeg', 'webp'];
+
+const KeyScreenCard = ({ shot }) => {
+  const base = shot.src.replace(/\.(png|jpe?g|webp)$/i, '');
+  const [extIndex, setExtIndex] = useState(0);
+  const [hidden, setHidden] = useState(false);
+
+  if (hidden) return null;
+
+  const handleError = () => {
+    if (extIndex < SCREEN_EXTS.length - 1) {
+      setExtIndex((value) => value + 1);
+    } else {
+      setHidden(true);
+    }
+  };
+
+  return (
+    <figure className="group">
+      <div className="rounded-2xl overflow-hidden bg-[#111111] border border-black/10 shadow-sm">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#161616] border-b border-white/5">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+            {shot.label}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+          </span>
+        </div>
+        <div className="aspect-[16/10] bg-neutral-900 overflow-hidden">
+          <img
+            src={`${base}.${SCREEN_EXTS[extIndex]}`}
+            alt={`${shot.label} screen`}
+            onError={handleError}
+            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+          />
+        </div>
+      </div>
+      {shot.caption && (
+        <figcaption className="mt-3 text-xs text-neutral-600 leading-relaxed">
+          {shot.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+};
+
 export const ProjectProcessModal = ({
   project,
   allProjects,
@@ -327,10 +375,30 @@ export const ProjectProcessModal = ({
             </div>
           </div>
 
+          {project.gallery?.length > 0 && (
+            <div className="pt-12 border-t border-black/10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="lg:col-span-4">
+                  <span className="block text-xs font-mono text-neutral-400 mb-1">
+                    (04)
+                  </span>
+                  <h2 className="text-xl font-semibold tracking-tight">
+                    Key screens
+                  </h2>
+                </div>
+                <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {project.gallery.map((shot) => (
+                    <KeyScreenCard key={shot.src} shot={shot} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (04)
+                (05)
               </span>
               <h2 className="text-xl font-semibold tracking-tight">Process</h2>
             </div>
@@ -358,7 +426,7 @@ export const ProjectProcessModal = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (05)
+                (06)
               </span>
               <h2 className="text-xl font-semibold tracking-tight">Features</h2>
             </div>
@@ -385,7 +453,7 @@ export const ProjectProcessModal = ({
         <div className="max-w-6xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4">
             <span className="block text-xs font-mono text-neutral-500 mb-1">
-              (06)
+              (07)
             </span>
             <h2 className="text-xl font-semibold tracking-tight">Impact</h2>
           </div>
@@ -409,7 +477,7 @@ export const ProjectProcessModal = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
-                (07)
+                (08)
               </span>
               <h2 className="text-xl font-semibold tracking-tight">
                 Tech stack
