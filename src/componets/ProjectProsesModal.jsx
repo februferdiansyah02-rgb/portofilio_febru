@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Reveal from './Reveal';
 
 const TECH_ICONS = {
   React: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
@@ -73,13 +74,23 @@ export const ProjectProcessModal = ({
 }) => {
   const containerRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [ transitioning, setTransitioning ] = useState(false);
 
   useEffect(() => {
     if (containerRef.current) {
-      containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+      containerRef.current.scrollTo({ top: 0, behavior: 'auto' });
       setScrollProgress(0);
     }
   }, [project]);
+
+  const handleSelectNext = (next) => {
+    if (transitioning) return;
+    setTransitioning(true);
+    window.setTimeout(() => {
+      onSelectProject(next);
+      setTransitioning(false);
+    }, 380);
+  };
 
   useEffect(() => {
     if (!project) return;
@@ -108,17 +119,17 @@ export const ProjectProcessModal = ({
 
   return (
     <div
+      key={project.id}
       ref={containerRef}
       onScroll={handleScroll}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#0d0d0d] text-white selection:bg-white selection:text-black"
+      className={`modal-enter fixed inset-0 z-50 overflow-y-auto bg-[#0d0d0d] text-white selection:bg-white selection:text-black ${transitioning ? 'modal-switching' : ''}`}
     >
-      <header className="sticky top-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10">
+      <header className="modal-enter__header sticky top-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10">
         <div className="flex items-center justify-between px-6 sm:px-12 py-3.5 text-[11px] font-mono tracking-widest uppercase">
           <button
             onClick={onClose}
             className="flex items-center gap-2 text-neutral-300 hover:text-white transition cursor-pointer"
           >
-            <span>←</span>
             <span>BACK TO WORK</span>
           </button>
 
@@ -149,17 +160,19 @@ export const ProjectProcessModal = ({
         </div>
       </header>
 
-      <section className="max-w-6xl mx-auto px-6 sm:px-12 pt-14 pb-20">
-        <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 mb-4">
-          {project.category}
-        </div>
+      <section className="modal-enter__content max-w-6xl mx-auto px-6 sm:px-12 pt-14 pb-20">
+        <Reveal direction="up">
+          <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 mb-4">
+            {project.category}
+          </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-12">
-          {project.title}
-        </h1>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-12">
+            {project.title}
+          </h1>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-white/15">
-          <div className="lg:col-span-5">
+          <Reveal direction="left" delay={80} className="lg:col-span-5">
             <p className="text-base sm:text-lg text-neutral-300 leading-relaxed">
               {project.description}
             </p>
@@ -170,11 +183,10 @@ export const ProjectProcessModal = ({
               className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-neutral-200 transition"
             >
               <span>View Live / Repository</span>
-              <span>↗</span>
             </a>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 grid grid-cols-2 gap-y-6 gap-x-8 text-sm">
+          <Reveal direction="right" delay={140} className="lg:col-span-7 grid grid-cols-2 gap-y-6 gap-x-8 text-sm">
             <div>
               <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-1">
                 CLIENT
@@ -207,10 +219,10 @@ export const ProjectProcessModal = ({
                 {project.duration}
               </span>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="mt-16">
+        <Reveal direction="up" delay={120} className="mt-16">
           <div className="w-full h-[260px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/15 bg-neutral-900 shadow-2xl transform -rotate-[1deg] hover:rotate-0 transition-transform duration-500">
             <img
               src={project.image}
@@ -220,13 +232,14 @@ export const ProjectProcessModal = ({
           </div>
           <div className="flex justify-between items-center mt-5 text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
             <span>{project.fig1Caption}</span>
-            <span>SCROLL TO EXPLORE ↓</span>
+            <span>SCROLL TO EXPLORE</span>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="bg-[#f4f4f2] text-[#111111] py-20 sm:py-28">
+      <section className="modal-enter__content bg-[#f4f4f2] text-[#111111] py-20 sm:py-28">
         <div className="max-w-6xl mx-auto px-6 sm:px-12 space-y-24">
+          <Reveal direction="up">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -240,9 +253,10 @@ export const ProjectProcessModal = ({
               </p>
             </div>
           </div>
+          </Reveal>
 
           {project.secondaryImage && (
-            <div>
+            <Reveal direction="up" delay={60}>
               <div className="w-full h-[240px] sm:h-[420px] rounded-2xl overflow-hidden bg-neutral-200">
                 <img
                   src={project.secondaryImage}
@@ -253,9 +267,10 @@ export const ProjectProcessModal = ({
               <p className="mt-3 text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
                 {project.fig2Caption}
               </p>
-            </div>
+            </Reveal>
           )}
 
+          <Reveal direction="up">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -282,9 +297,11 @@ export const ProjectProcessModal = ({
               </div>
             </div>
           </div>
+          </Reveal>
 
           {/* (03) DESKTOP & MOBILE DENGAN FRAME MACBOOK & IPHONE */}
           <div className="pt-12 border-t border-black/10 space-y-12">
+            <Reveal direction="up">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4">
                 <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -312,7 +329,9 @@ export const ProjectProcessModal = ({
                 </div>
               </div>
             </div>
+            </Reveal>
 
+            <Reveal direction="up" delay={80}>
             <div className="relative flex flex-col md:flex-row items-center md:items-end justify-center pt-6 pb-2">
               <div className="w-full md:w-[78%] flex flex-col items-center">
                 <div className="w-full rounded-t-2xl bg-[#141414] p-2.5 sm:p-3 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] border border-neutral-800">
@@ -373,9 +392,11 @@ export const ProjectProcessModal = ({
                 MOBILE — IPHONE 390PX
               </span>
             </div>
+            </Reveal>
           </div>
 
           {project.gallery?.length > 0 && (
+            <Reveal direction="up">
             <div className="pt-12 border-t border-black/10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-4">
@@ -387,14 +408,18 @@ export const ProjectProcessModal = ({
                   </h2>
                 </div>
                 <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {project.gallery.map((shot) => (
-                    <KeyScreenCard key={shot.src} shot={shot} />
+                  {project.gallery.map((shot, i) => (
+                    <Reveal key={shot.src} direction="up" delay={i * 80}>
+                      <KeyScreenCard shot={shot} />
+                    </Reveal>
                   ))}
                 </div>
               </div>
             </div>
+            </Reveal>
           )}
 
+          <Reveal direction="up">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -405,24 +430,28 @@ export const ProjectProcessModal = ({
             <div className="lg:col-span-8 relative">
               <div className="hidden sm:block absolute top-3 left-3 right-3 h-[1px] bg-black/15" />
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 relative">
-                {project.process.map((item) => (
-                  <div key={item.step}>
-                    <div className="w-6 h-6 rounded-full bg-[#f4f4f2] border-2 border-neutral-900 mb-4" />
-                    <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1">
-                      {item.step}
-                    </span>
-                    <h3 className="text-base font-bold text-neutral-900 mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-neutral-600 leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
+                {project.process.map((item, i) => (
+                  <Reveal key={item.step} direction="up" delay={i * 90}>
+                    <div>
+                      <div className="w-6 h-6 rounded-full bg-[#f4f4f2] border-2 border-neutral-900 mb-4" />
+                      <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1">
+                        {item.step}
+                      </span>
+                      <h3 className="text-base font-bold text-neutral-900 mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-neutral-600 leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
           </div>
+          </Reveal>
 
+          <Reveal direction="up">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-12 border-t border-black/10">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -432,48 +461,51 @@ export const ProjectProcessModal = ({
             </div>
             <div className="lg:col-span-8 divide-y divide-black/10 border-t border-b border-black/10">
               {project.features.map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="py-5 flex items-start sm:items-center gap-6 group hover:pl-2 transition-all duration-200"
-                >
-                  <span className="text-xs font-mono text-neutral-400">
-                    0{idx + 1}
-                  </span>
-                  <p className="text-base sm:text-lg font-medium text-neutral-900">
-                    {feat}
-                  </p>
-                </div>
+                <Reveal key={idx} direction="left" delay={idx * 50}>
+                  <div className="py-5 flex items-start sm:items-center gap-6 group hover:pl-2 transition-all duration-200">
+                    <span className="text-xs font-mono text-neutral-400">
+                      0{idx + 1}
+                    </span>
+                    <p className="text-base sm:text-lg font-medium text-neutral-900">
+                      {feat}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-[#0d0d0d] text-white py-20 border-t border-white/10">
+      <section className="modal-enter__content bg-[#0d0d0d] text-white py-20 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-4">
+          <Reveal direction="left" className="lg:col-span-4">
             <span className="block text-xs font-mono text-neutral-500 mb-1">
               (07)
             </span>
             <h2 className="text-xl font-semibold tracking-tight">Impact</h2>
-          </div>
+          </Reveal>
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {project.impacts.map((metric, idx) => (
-              <div key={idx}>
-                <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
-                  {metric.value}
+              <Reveal key={idx} direction="up" delay={idx * 100}>
+                <div>
+                  <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+                    {metric.value}
+                  </div>
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    {metric.label}
+                  </p>
                 </div>
-                <p className="text-xs text-neutral-400 leading-relaxed">
-                  {metric.label}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f4f4f2] text-[#111111] py-20 sm:py-24">
+      <section className="modal-enter__content bg-[#f4f4f2] text-[#111111] py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-6 sm:px-12 space-y-24">
+          <Reveal direction="up">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="block text-xs font-mono text-neutral-400 mb-1">
@@ -501,7 +533,9 @@ export const ProjectProcessModal = ({
               ))}
             </div>
           </div>
+          </Reveal>
 
+          <Reveal direction="up" delay={80}>
           <div className="max-w-3xl mx-auto text-center pt-12 border-t border-black/10">
             <div className="text-5xl font-serif text-neutral-300 leading-none mb-4">
               “
@@ -513,13 +547,14 @@ export const ProjectProcessModal = ({
               {project.quoteAuthor}
             </cite>
           </div>
+          </Reveal>
         </div>
       </section>
 
       {nextProject && (
         <section
-          onClick={() => onSelectProject(nextProject)}
-          className="relative bg-[#0d0d0d] text-white py-24 sm:py-32 px-6 sm:px-12 border-t border-white/10 cursor-pointer group overflow-hidden"
+          onClick={() => handleSelectNext(nextProject)}
+          className="modal-enter__content relative bg-[#0d0d0d] text-white py-24 sm:py-32 px-6 sm:px-12 border-t border-white/10 cursor-pointer group overflow-hidden"
         >
           <img
             src={nextProject.image}
@@ -541,8 +576,8 @@ export const ProjectProcessModal = ({
               </span>
             </div>
 
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/25 flex items-center justify-center text-lg group-hover:bg-white group-hover:text-black group-hover:translate-x-1 transition-all shrink-0">
-              →
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/25 flex items-center justify-center text-[10px] font-mono tracking-widest group-hover:bg-white group-hover:text-black transition-all shrink-0">
+              NEXT
             </div>
           </div>
         </section>

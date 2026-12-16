@@ -33,6 +33,10 @@ const Reveal = ({
     return () => observer.disconnect();
   }, []);
 
+  const x =
+    direction === "left" ? -distance : direction === "right" ? distance : 0;
+  const y = direction === "up" ? distance : direction === "down" ? -distance : 0;
+
   return (
     <Tag
       ref={ref}
@@ -40,7 +44,8 @@ const Reveal = ({
         .filter(Boolean)
         .join(" ")}
       style={{
-        "--reveal-offset": `${direction === "right" ? distance : -distance}px`,
+        "--reveal-x": `${x}px`,
+        "--reveal-y": `${y}px`,
         "--reveal-delay": `${delay}ms`,
         ...style,
       }}

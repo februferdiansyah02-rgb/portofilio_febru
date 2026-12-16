@@ -353,13 +353,13 @@ const TechnicalOrbit = () => {
           style={{ zIndex: 20 }}
           className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#3d3d3d] via-[#1c1c1c] to-black text-center text-white shadow-[0_25px_50px_rgba(0,0,0,0.45)] sm:h-40 sm:w-40 md:h-52 md:w-52"
         >
-          <span className="font-mono text-[9px] tracking-[0.2em] text-white/50 uppercase">
+          <span className="font-anton text-[9px] tracking-[0.2em] text-white/50 uppercase">
             {t.skills.core}
           </span>
-          <h3 className="mt-1 font-sans text-xl leading-none font-black tracking-tight sm:text-2xl md:text-3xl">
+          <h3 className="mt-1 font-anton text-xl leading-none font-black tracking-tight sm:text-2xl md:text-3xl">
             {t.skills.coreTitle}
           </h3>
-          <span className="mt-2 font-mono text-[9px] tracking-[0.15em] text-white/40 uppercase">
+          <span className="mt-2 font-anton text-[9px] tracking-[0.15em] text-white/40 uppercase">
             {t.skills.coreRole}
           </span>
         </div>
@@ -427,7 +427,7 @@ const TechnicalOrbit = () => {
               </div>
 
               {/* Tooltip nama teknologi saat di-hover */}
-              <span className="pointer-events-none absolute -top-8 rounded bg-black px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">
+              <span className="pointer-events-none absolute -top-8 rounded bg-black px-2 py-0.5 font-Anton text-[10px] whitespace-nowrap text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">
                 {tech.name}
               </span>
             </div>

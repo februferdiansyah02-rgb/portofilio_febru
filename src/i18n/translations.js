@@ -30,10 +30,10 @@ export const translations = {
         " Passionate about solving complex problems—especially in Back-End architecture—and turning creative ideas into efficient, meaningful digital experiences.",
     },
     project: {
-      view: "View project ↗",
+      view: "View project",
       focus: "Click to Focus",
-      prev: "← Prev",
-      next: "Next →",
+      prev: "Prev",
+      next: "Next",
     },
     skills: {
       orbital: "ORBITAL SYSTEM",
@@ -98,10 +98,10 @@ export const translations = {
         " Bersemangat dalam memecahkan masalah kompleks—terutama pada arsitektur Back-End—dan mengubah ide kreatif menjadi pengalaman digital yang efisien dan bermakna.",
     },
     project: {
-      view: "Lihat proyek ↗",
+      view: "Lihat proyek",
       focus: "Klik untuk fokus",
-      prev: "← Sebelumnya",
-      next: "Berikutnya →",
+      prev: "Sebelumnya",
+      next: "Berikutnya",
     },
     skills: {
       orbital: "SISTEM ORBITAL",
