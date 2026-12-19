@@ -163,7 +163,7 @@ const Home = () => {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/febru-ferdiansyah"
+                href="https://www.linkedin.com/in/febru-ferdiansyah-8139a9392"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
