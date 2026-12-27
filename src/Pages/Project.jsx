@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getProjects } from '../componets/ProjectData';
 import { ProjectProcessModal } from '../componets/ProjectProsesModal';
 import { useLanguage } from '../context/useLanguage';
@@ -10,6 +10,15 @@ export const Project = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragStartX, setDragStartX] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % projectsData.length);
@@ -35,7 +44,7 @@ export const Project = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0d0d0d] text-white flex flex-col items-center justify-center py-16 px-4 overflow-hidden select-none">
+    <div className="relative min-h-screen w-full bg-[#0d0d0d] text-white flex flex-col items-center justify-center py-14 px-4 overflow-hidden select-none sm:py-16">
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center leading-[0.82] font-bbh tracking-tighter text-white/[0.04] z-0">
         <span className="text-[28vw]">FEB</span>
         <span className="text-[28vw]">DEV</span>
@@ -43,8 +52,8 @@ export const Project = () => {
 
       <Reveal
         direction="right"
-        className="relative z-10 w-full max-w-4xl h-[470px] flex items-center justify-center cursor-grab active:cursor-grabbing"
-        style={{ perspective: '1400px' }}
+        className="relative z-10 w-full max-w-4xl h-[380px] sm:h-[470px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+        style={{ perspective: isMobile ? '1000px' : '1400px' }}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
       >
@@ -57,11 +66,12 @@ export const Project = () => {
           const isActive = offset === 0;
           const absOffset = Math.abs(offset);
 
-          const translateX = offset * 240;
-          const translateZ = isActive ? 110 : -absOffset * 140;
-          const rotateY = offset * -24;
-          const scale = isActive ? 1 : Math.max(0.75, 1 - absOffset * 0.12);
-          const opacity = absOffset > 2 ? 0 : isActive ? 1 : 0.65;
+          const spacing = isMobile ? 120 : 240;
+          const translateX = offset * spacing;
+          const translateZ = isActive ? (isMobile ? 70 : 110) : -absOffset * (isMobile ? 90 : 140);
+          const rotateY = offset * (isMobile ? -18 : -24);
+          const scale = isActive ? 1 : Math.max(isMobile ? 0.7 : 0.75, 1 - absOffset * (isMobile ? 0.14 : 0.12));
+          const opacity = absOffset > (isMobile ? 1 : 2) ? 0 : isActive ? 1 : (isMobile ? 0.5 : 0.65);
           const zIndex = 30 - absOffset * 10;
 
           const dynamicShadow = isActive
@@ -79,7 +89,7 @@ export const Project = () => {
                 boxShadow: dynamicShadow,
                 transformStyle: 'preserve-3d',
               }}
-              className={`absolute w-[500px] sm:w-[400px] h-[400px] rounded-2xl p-4 flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer backdrop-blur-xl border ${
+              className={`absolute w-[270px] sm:w-[400px] h-[335px] sm:h-[400px] rounded-2xl p-3 sm:p-4 flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer backdrop-blur-xl border ${
                 isActive
                   ? 'bg-[#171717]/95 border-white/25'
                   : 'bg-[#121212]/80 border-white/10 hover:border-white/20'
@@ -96,7 +106,7 @@ export const Project = () => {
               />
 
               <div style={{ transform: 'translateZ(25px)' }}>
-                <div className="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 border border-white/10 bg-neutral-900">
+                <div className="relative w-full h-36 sm:h-48 rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 border border-white/10 bg-neutral-900">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -111,22 +121,22 @@ export const Project = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between mb-1.5 px-1">
-                  <h3 className="text-lg font-bold text-white">
+                <div className="flex items-center justify-between mb-1 px-1">
+                  <h3 className="text-sm sm:text-lg font-bold text-white">
                     {project.title}
                   </h3>
-                  <span className="text-xs font-mono text-neutral-500">
+                  <span className="text-[10px] sm:text-xs font-mono text-neutral-500">
                     0{project.id}
                   </span>
                 </div>
 
-                <p className="text-xs text-neutral-400 leading-relaxed px-1 line-clamp-3">
+                <p className="text-[11px] sm:text-xs text-neutral-400 leading-relaxed px-1 line-clamp-2 sm:line-clamp-3">
                   {project.description}
                 </p>
               </div>
 
               <div style={{ transform: 'translateZ(20px)' }} className="px-1">
-                <div className="flex flex-wrap gap-1.5 mb-3.5">
+                <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-2.5 sm:mb-3.5">
                   {project.tech.map((item) => (
                     <span
                       key={item}
@@ -147,7 +157,7 @@ export const Project = () => {
                       setSelectedProject(project);
                     }
                   }}
-                  className={`w-full py-2.5 rounded-xl text-xs font-semibold tracking-wide flex items-center justify-center gap-2 transition-all ${
+                  className={`w-full py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold tracking-wide flex items-center justify-center gap-2 transition-all ${
                     isActive
                       ? 'bg-white text-black hover:bg-neutral-200 shadow-lg shadow-black/50'
                       : 'bg-white/5 text-neutral-400 hover:bg-white/10'

@@ -56,7 +56,7 @@ const Home = () => {
   }, [roleIndex, showIntro, triggerRoleScramble]);
 
   return (
-    <main className="relative min-h-screen w-full">
+    <main className="relative min-h-screen w-full pb-20 md:pb-0">
       {showIntro && (
         <PortfolioIntro
           onTriggerScramble={handleTriggerScramble}
@@ -76,8 +76,8 @@ const Home = () => {
           </h1>
         </div>
 
-        <div className="relative mx-auto flex min-h-screen max-w-7xl items-center px-5 pt-24 sm:px-6 md:px-12 md:pt-28">
-          <div className="relative z-20 w-full pb-24 md:w-3/5 md:pb-0">
+        <div className="relative mx-auto flex min-h-screen max-w-7xl items-center px-5 pt-20 pb-28 sm:px-6 md:px-12 md:pt-28 md:pb-0">
+          <div className="relative z-20 w-full pb-8 text-center md:w-3/5 md:pb-0 md:text-left">
             <h1 className="font-anton text-[2.6rem] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[0.85] lg:text-9xl">
               {line1Text}
               <br />
@@ -87,6 +87,14 @@ const Home = () => {
             <h2 className="font-anton mt-3 text-base font-extrabold uppercase text-[#c6b5b5] sm:text-xl md:ml-10 md:text-5xl">
               {roleText}
             </h2>
+
+            <div className="mt-4 flex justify-center md:hidden">
+              <img
+                src={fotoSaya}
+                alt="Foto Febru"
+                className="h-[62vh] min-h-[380px] w-auto max-w-[96vw] object-contain object-bottom grayscale drop-shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+              />
+            </div>
 
             <Reveal
               as="a"
@@ -100,7 +108,7 @@ const Home = () => {
 
             <Reveal
               delay={320}
-              className="relative mt-8 flex items-center gap-5 sm:mt-10 sm:gap-8 md:gap-10"
+              className="relative mt-8 flex items-center justify-center gap-5 sm:mt-10 sm:gap-8 md:justify-start md:gap-10"
             >
               <a
                 href="https://wa.me/6282287196964"
@@ -183,7 +191,7 @@ const Home = () => {
             </Reveal>
           </div>
 
-          <div className="pointer-events-none absolute bottom-0 right-[-10%] z-10 flex h-[62%] w-[78%] items-end justify-center opacity-90 sm:h-[72%] sm:w-[75%] md:right-[-5%] md:h-[90%] md:w-[70%] md:opacity-100">
+          <div className="pointer-events-none absolute bottom-0 right-[-10%] z-10 hidden h-[62%] w-[78%] items-end justify-center opacity-90 sm:h-[72%] sm:w-[75%] md:right-[-5%] md:flex md:h-[90%] md:w-[70%] md:opacity-100">
             <img
               src={fotoSaya}
               alt="Foto Febru"

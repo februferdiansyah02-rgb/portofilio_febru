@@ -45,9 +45,9 @@ const Sidebar = () => {
   const isLightBg = activeSection === "about" || activeSection === "skills";
 
   return (
-    <nav className="fixed top-3 left-1/2 z-50 w-[92%] max-w-lg -translate-x-1/2 md:top-5 md:w-[85%]">
+    <nav className="fixed bottom-3 left-1/2 z-50 w-[94%] max-w-lg -translate-x-1/2 md:bottom-auto md:top-5 md:w-[85%]">
       <div
-        className={`flex items-center justify-around rounded-full px-2 py-2.5 backdrop-blur-md transition-all duration-500 sm:px-3 md:px-5 md:py-3 ${
+        className={`flex items-center justify-around rounded-2xl px-2 py-3 backdrop-blur-md shadow-lg transition-all duration-500 sm:px-3 md:rounded-full md:px-5 md:py-3 ${
           isLightBg ? "bg-[#666666]/95 shadow-md" : "bg-white/45"
         }`}
       >
