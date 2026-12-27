@@ -1,12 +1,8 @@
 const common = [
   {
     id: 1,
-    image:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
-    secondaryImage:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    mobileImage:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80',
+    image: '/image/sahabat_sehat/sahabat_sehat.png',
+    mobileImage: '/image/sahabat_sehat/sahabat_sehat_mobile.png',
     tech: ['React', 'JavaScript', 'Node.js', 'Tailwind CSS', 'Git'],
     link: 'https://github.com/februferdiansyah02-rgb',
   },
@@ -34,11 +30,11 @@ const common = [
   {
     id: 3,
     image:
-      'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1200&q=80',
+      'image/my_londry/app_mylondry.png',
     secondaryImage:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      'image/my_londry/mylondry_desktop.png',
     mobileImage:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80',
+      'image/my_londry/mylondry_mobile.png',
     tech: [
       'React Native',
       'Expo',
